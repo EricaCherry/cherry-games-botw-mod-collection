@@ -1,0 +1,331 @@
+﻿diff --git a/runtime/framepace.h b/runtime/framepace.h
+index b6f482b..6d299e0 100644
+--- a/runtime/framepace.h
++++ b/runtime/framepace.h
+@@ -14,6 +14,8 @@ uint64_t framepace_period_ns(void);
+ bool framepace_on(void);
+ // An event is running: a cutscene, a talk, an item fanfare (the game's event manager has an active event)
+ bool framepace_in_event(void);
++// Active event's name (e.g. "Demo033_0", "Demo024_0"), or "" when none.
++const char *framepace_event_name(void);
+ // A MessageDialog layout is still drawable, including its closing animation.
+ bool framepace_dialogue_ui(void);
+ // The start screen or one of its menus is up (a 16:9 layout over pictures of its own)
+diff --git a/runtime/hle/framepace.c b/runtime/hle/framepace.c
+index 1d8499c..269ff13 100644
+--- a/runtime/hle/framepace.c
++++ b/runtime/hle/framepace.c
+@@ -53,6 +53,8 @@
+ #include "../rt.h"
+ #include "../settings.h"
+ #include "../framepace.h"
++#include "../dish_hold.h"
++#include "../shrine_skip.h"
+ #include "../ui_layout.h"
+ #include "../gamelib.h"
+ #include "../window_size.h"
+@@ -108,6 +110,8 @@ static const char *event_name(void) {
+     return n && n < 32 && !p[n] ? p : "";
+ }
+ 
++const char *framepace_event_name(void) { return event_name(); }
++
+ // Events held at the console's 30 fps whatever the chosen rate: a wait in them can miss its moment at another rate.
+ //   Master Kohga's entrance in the Yiga Clan hideout froze after "The strong! The burly!!" (#196, #455, #533): the picture
+ //   went on, the cutscene never finished. The hideout's EventTag starts Electric_Relic<WaitStable>, which calls the demo
+@@ -697,6 +701,8 @@ void rt_vfr_update(uint64_t vfr) {
+     g_fs_vfr = plat_now_ns();
+     extern void freecam_frame(void);  // (hle/freecam.c)
+     freecam_frame();
++    shrine_skip_tick();
++    rt_dish_tick();
+     clock_probe(vfr);
+     log_screens();
+     extern void input_cam_frame(float ratio);  // runtime/hle/input.c: the mouse's motion in the frame, for the cameras
+diff --git a/runtime/items.c b/runtime/items.c
+index 8cdccca..d95a0aa 100644
+--- a/runtime/items.c
++++ b/runtime/items.c
+@@ -23,6 +23,7 @@
+ 
+ #include "control.h"
+ #include "cpu.h"
++#include "dish_hold.h"
+ #include "game_sites.h"
+ #include "gamelib.h"
+ #include "hle.h"
+@@ -398,6 +399,15 @@ static bool items_is_stackable(const char *actor) {
+ }
+ 
+ uint32_t rt_item_get_scale(uint64_t safe_str, uint32_t value) {
++    if (!g_in_give && guest_ptr_ok(safe_str, 16)) {
++        uint64_t cstr0 = *(const uint64_t *)(uintptr_t)(safe_str + 8);
++        if (guest_ptr_ok(cstr0, 1)) {
++            const char *actor0 = (const char *)(uintptr_t)cstr0;
++            if (strncmp(actor0, "Item_Cook_", 10) == 0) {
++                return rt_dish_on_item_get(actor0, value);
++            }
++        }
++    }
+     int mult = g_settings.item_multiplier;
+     if ((mult != 2 && mult != 4 && mult != 8) || g_in_give || value == 0 || value >= 1000)
+         return value;
+@@ -489,6 +499,8 @@ static bool spawn_chest(Cpu *c, const Request *req, uint64_t sstr_vt) {
+ // is; sstr_vt: sead::SafeString's vtable. The name and its SafeString go on the guest stack below sp.
+ void rt_item_tick(Cpu *c, uint64_t get, uint64_t mgr, uint64_t sstr_vt) {
+     { extern void rt_hearts_tick(Cpu *c); rt_hearts_tick(c); }
++    rt_dish_set_pmdm_ptr(mgr);
++    rt_dish_tick();
+     if (!atomic_load_explicit(&g_pending, memory_order_relaxed)) return;
+     Request req[32];
+     pthread_mutex_lock(&g_req_lock);
+diff --git a/runtime/services/test_warp.c b/runtime/services/test_warp.c
+index 332259f..67699a1 100644
+--- a/runtime/services/test_warp.c
++++ b/runtime/services/test_warp.c
+@@ -231,6 +231,66 @@ bool game_data_s32_values(uint32_t hash, uint64_t values[2]) {
+     return false;
+ }
+ 
++// Decode `ldrb w0, [x0, #imm]` offset from a FlagBool / FlagBoolProxy vtable getter (+0x88).
++static bool flag_bool_offset(uint64_t flag, uint32_t *out_off) {
++    uint64_t getter = read_pointer(read_pointer(flag) + 0x88);
++    uint32_t code[6];
++    if (!getter || !control_mem_peek(getter, code, sizeof code)) return false;
++    for (int i = 0; i < 6; i++) {
++        if (code[i] == 0xd65f03c0) break;  // ret
++        if ((code[i] & 0xffc003ffu) == 0x39400000u) {  // ldrb w0, [x0, #imm]
++            *out_off = (code[i] >> 10) & 0xfffu;
++            return true;
++        }
++    }
++    return false;
++}
++
++// Resolve both bool flag addresses (pending proxy + current primary) by CRC32 hash.
++static bool game_data_bool_addrs(uint32_t hash, uint64_t addrs[2]) {
++    uint64_t mgr = game_data_manager(time_manager());
++    uint32_t pending_count, current_count;
++    if (!mgr) return false;
++    uint64_t pending = flag_array(mgr, 0, 0x0, &pending_count);
++    uint64_t current = flag_array(mgr, 1, 0x0, &current_count);
++    if (!pending || !current || pending_count != current_count || current_count > 65536) return false;
++    for (uint32_t i = 0; i < current_count; i++) {
++        uint64_t primary = read_pointer(current + 8 * i);
++        uint32_t flag_hash;
++        if (!primary || !control_mem_peek(primary + 0x0c, &flag_hash, sizeof flag_hash) || flag_hash != hash)
++            continue;
++        uint64_t proxy = read_pointer(pending + 8 * i);
++        uint32_t proxy_off = 0, primary_off = 0;
++        if (!proxy || read_pointer(proxy + 8) != primary) return false;
++        if (!flag_bool_offset(primary, &primary_off)) primary_off = 0x0b;
++        if (!flag_bool_offset(proxy, &proxy_off)) proxy_off = 0x10;
++        addrs[0] = proxy + proxy_off;
++        addrs[1] = primary + primary_off;
++        return true;
++    }
++    return false;
++}
++
++bool game_data_get_bool(uint32_t hash, bool *out_val) {
++    uint64_t addrs[2];
++    uint8_t b = 0;
++    if (!game_data_bool_addrs(hash, addrs) || !control_mem_peek(addrs[1], &b, 1)) return false;
++    if (out_val) *out_val = (b & 1u) != 0;
++    return true;
++}
++
++bool game_data_set_bool(uint32_t hash, bool val) {
++    uint64_t addrs[2];
++    if (!game_data_bool_addrs(hash, addrs)) return false;
++    for (int k = 0; k < 2; k++) {
++        uint8_t b = 0;
++        if (!control_mem_peek(addrs[k], &b, 1)) return false;
++        b = (uint8_t)((b & ~1u) | (val ? 1u : 0u));
++        if (!control_mem_poke(addrs[k], &b, 1)) return false;
++    }
++    return true;
++}
++
+ // The pending-write buffer uses proxy flags (value at +0x10, primary flag at +8); the current-read buffer uses
+ // primary flags (value at +0x18, name hash at +0x1c). Verify each float getter and the primary's WM_Time hash.
+ static bool time_flags(float *now, uint64_t flags[2]) {
+diff --git a/runtime/ui/game_options.mm b/runtime/ui/game_options.mm
+index fa08985..9e71020 100644
+--- a/runtime/ui/game_options.mm
++++ b/runtime/ui/game_options.mm
+@@ -43,6 +43,7 @@ extern "C" {
+ #include "../game_sites.h"
+ #include "../nvn/output_scale.h"
+ #include "../problem_report.h"
++#include "../shrine_skip.h"
+ #include "../motion.h"
+ #include "../settings.h"
+ bool rtr_supported(void);  // (nvn/vulkan/raytrace.h)
+@@ -92,7 +93,7 @@ const uint32_t GAME_CAMERA_Y = 1, GAME_CAMERA_X = 2, GAME_GYRO = 4, GAME_CAMERA_
+                GAME_VOICE_BUTTON = 11, GAME_VOICE_LEVEL = 12, GAME_VR = 13;
+ const uint32_t MSG_BASE = 9000;  // this file's message ids: MSG_BASE + item * 256 + part (the game's are 0000-0100)
+ enum { MSG_TITLE = 0, MSG_DESC = 1, MSG_BUTTON = 2, MSG_KEY = 3, MSG_PAD = 4, MSG_VALUE = 16 };
+-enum { MSG_TITLE_QUIT = 1, MSG_QUIT_QUESTION, MSG_QUIT_DESKTOP, MSG_QUIT_START, MSG_PAUSE_ACH, MSG_ACH_TITLE };  // (storage ids below MSG_BASE)
++enum { MSG_TITLE_QUIT = 1, MSG_QUIT_QUESTION, MSG_QUIT_DESKTOP, MSG_QUIT_START, MSG_PAUSE_ACH, MSG_ACH_TITLE, MSG_SHRINE_SKIP };  // (storage ids below MSG_BASE)
+ 
+ // Row object (0x98 bytes, FUN_7100d1d828): +0x00 screen, +0x50 entry, +0x54 on/off, +0x58 value, +0x5c max,
+ // +0x60 min, +0x64 button state, +0x68 flag type
+@@ -2977,6 +2978,10 @@ extern "C" uint32_t rt_pause_button(uint32_t id) {
+ extern "C" int rt_pause_msg(uint64_t label, uint64_t out) {
+     const char *l = (const char *)(uintptr_t)label;
+     if (!l) return 0;
++    if (const char *alt = shrine_skip_text(l)) {
++        put_text(MSG_SHRINE_SKIP, alt, out);
++        return 1;
++    }
+     if (!strcmp(l, "T_OptionTitle_00")) {  // (looked up as the screen opens: the page it opens on is the one due)
+         int page = g_switching ? g_next_page : g_cur_page;
+         if (page != P_ACHIEVEMENTS) return 0;
+diff --git a/runtime/window_size.c b/runtime/window_size.c
+index 27a5849..3faf206 100644
+--- a/runtime/window_size.c
++++ b/runtime/window_size.c
+@@ -135,8 +135,7 @@ static WinSize resolve(WinSize want, bool fullscreen) {
+             (best < 0 || list[i].w * list[i].h > list[best].w * list[best].h))
+             best = i;
+     if (best < 0 && !fullscreen)
+-        for (int i = 0; i < n; i++)
+-            if (group(list[i]) == 0 && (best < 0 || list[i].w * list[i].h < list[best].w * list[best].h)) best = i;
++        return winsize_desktop();
+     return best >= 0 ? list[best] : winsize_desktop();
+ }
+ 
+diff --git a/tools/game_sites.py b/tools/game_sites.py
+index 6980e1e..39d2c53 100644
+--- a/tools/game_sites.py
++++ b/tools/game_sites.py
+@@ -622,6 +622,18 @@ SITES = [
+          0),
+     Site('game_gamedata_heap', 'code', '52a01e00 aa1503e2 aa1f03e3 52800104 52800025 52800026 52800037 910042d8', 0),
+     Site('game_save_area', 'code', '52a00a00 12800005 f9020ff5 911063e1 aa1f03e3 f90213e8 52800104 2a1f03e6', 0),
++    # Food Limit+ (runtime/food_limit.c): PauseMenuDataMgr NumFoodMax checks & SaveMgr buffer sizes
++    Site('food_limit_cannot_get', 'code', '52800101 52800022 94000000/fc000000 0b140008 7100f11f 14000000/fc000000 2a1f03e0', 4),
++    Site('food_limit_is_full', 'code', 'aa1303e0 52800101 52800022 94000000/fc000000 7100f01f 14000000/fc000000 b9402a88', 4),
++    Site('food_limit_save', 'code', '71004edf 5400000c/ff00001f 14000000/fc000000 b94007e1 7100ec3f 5400000c/ff00001f 2d500740', 4),
++    Site('food_limit_cat_cap', 'code', '71027e7f 14000000/fc000000 71009e7f 14000000/fc000000 7100ee7f 14000000/fc000000', 4),
++    Site('save_mgr_buf_size', 'code', 'd2a00609 f2e00209 a93927a8 d2804008 f2e00028 f81a03a8', 1),
++    Site('save_mgr_retry_buf', 'code', '12800004 910003e1 52a00200 aa1f03e3 2a1f03e5 91004108 a90027e8', 2),
++    # Hold Cooked Dishes (runtime/dish_hold.c): allow 3D-modeled Food items to use Hold & restore heal value on ungrab
++    Site('hold_dish_popup', 'code', '7100201f 54000000/ff00001f 71001c1f 54000001/ff00001f aa1303e0 aa1403e1 94000000/fc000000 14000000/fc000000', 0),
++    Site('hold_dish_grab_type', 'code', '71001d1f 54000001/ff00001f b9402268 7100091f 5400000b/ff00001f 51000508 14000000/fc000000 2a1f03e8', 0),
++    Site('hold_dish_grab_val', 'code', '7100091f 5400000b/ff00001f 51000508 14000000/fc000000 2a1f03e8 3900927f f94007e9 b9002268', 0),
++    Site('hold_dish_ungrab', 'code', '90000018/9f00001f f94002f5 f9400318/ffc003ff b4000015/ff00001f f8428ea8 aa1503e0 f9400316 f9400d08', 0),
+     Site('main_data', 'data', '', 0),
+     Site('main_end', 'end', '', 0),
+ ]
+@@ -708,6 +720,9 @@ OPTIONAL_GROUPS = [
+     ('game_havok_heap', 'game_physics_system', 'game_physics_temp', 'game_physics_temp_low'),
+     ('game_gamedata_work',),
+     ('game_gamedata_heap', 'game_save_area'),
++    ('food_limit_cannot_get', 'food_limit_is_full', 'food_limit_save', 'food_limit_cat_cap',
++     'save_mgr_buf_size', 'save_mgr_retry_buf'),
++    ('hold_dish_popup', 'hold_dish_grab_type', 'hold_dish_grab_val', 'hold_dish_ungrab'),
+ ]
+ OPTIONAL = {n for g in OPTIONAL_GROUPS for n in g}
+ 
+@@ -954,6 +969,12 @@ KNOWN = {
+         'game_gamedata_work': 0x700131b278,
+         'game_gamedata_heap': 0x700112b198,
+         'game_save_area': 0x700112b360,
++        'food_limit_cannot_get': 0x7000d912fc,
++        'food_limit_is_full': 0x7000d91bb8,
++        'food_limit_save': 0x7000d92cb0,
++        'food_limit_cat_cap': 0x7000d9f5fc,
++        'save_mgr_buf_size': 0x700112b228,
++        'save_mgr_retry_buf': 0x700112e218,
+         'act_hold': 0x7000d16f0c,
+         'act_trig': 0x7000d16f74,
+         'act_masks': 0x70016d89b4,
+@@ -994,6 +1015,10 @@ KNOWN = {
+         'place_travel': 0x7000d7b904,
+         'place_icon': 0x7000dac488,
+         'map_clear_rate': 0x7000dab280,
++        'hold_dish_popup': 0x7000e57c9c,
++        'hold_dish_grab_type': 0x7000d9f174,
++        'hold_dish_grab_val': 0x7000d9f180,
++        'hold_dish_ungrab': 0x7000d9a8ec,
+         'main_data': 0x7001b7a000,
+         'main_end': 0x7001e98000,
+     },
+diff --git a/tools/patches.py b/tools/patches.py
+index bf25c1d..2030c3c 100644
+--- a/tools/patches.py
++++ b/tools/patches.py
+@@ -1558,6 +1558,54 @@ def _camera_leave(gen, a):
+             f'  /* {a:#x}: ldr x0, [x8] (Camera::leave: clear pending crouch state) */')
+ 
+ 
++def _food_limit_cmp(word, reg, minus_one=False):
++    def patch(gen, a):
++        assert _word(gen, a) == word, hex(_word(gen, a))
++        lim = '(rt_food_limit() - 1u)' if minus_one else 'rt_food_limit()'
++        return f'{{ extern uint32_t rt_food_limit(void); subs32(c, (uint32_t)c->x[{reg}], {lim}); }}'
++    return patch
++
++
++def _save_mgr_buf_size(gen, a):
++    assert _word(gen, a) == 0xf2e00209, hex(_word(gen, a))  # movk x9, #0x10, lsl #48
++    return ('{ extern uint32_t rt_food_save_buf_size(void); '
++            'c->x[9] = (c->x[9] & 0x00000000ffffffffull) | ((uint64_t)rt_food_save_buf_size() << 32); }')
++
++
++def _save_mgr_retry_buf(gen, a):
++    assert _word(gen, a) == 0x52a00200, hex(_word(gen, a))  # mov w0, #0x100000
++    return '{ extern uint32_t rt_food_save_buf_size(void); c->x[0] = rt_food_save_buf_size(); }'
++
++
++def _hold_dish_popup(gen, a):
++    assert _word(gen, a) == 0x7100201f, hex(_word(gen, a))  # cmp w0, #8
++    return ('{ extern int rt_dish_can_hold(uint64_t); '
++            'if ((uint32_t)c->x[0] == 8u && rt_dish_can_hold(LD64(c->x[20] + 8))) c->x[0] = 7u; '
++            'subs32(c, (uint32_t)c->x[0], 8u); }')
++
++
++def _hold_dish_grab_type(gen, a):
++    assert _word(gen, a) == 0x71001d1f, hex(_word(gen, a))  # cmp w8, #7
++    return ('{ extern int rt_dish_can_hold(uint64_t); extern void rt_dish_record_grab(uint64_t, uint32_t); '
++            'if ((uint32_t)c->x[8] == 8u && rt_dish_can_hold(LD64(c->x[19] + 0x30))) { '
++            'rt_dish_record_grab(c->x[19], LD32(c->x[19] + 0x20)); c->x[8] = 7u; } '
++            'subs32(c, (uint32_t)c->x[8], 7u); }')
++
++
++def _hold_dish_grab_val(gen, a):
++    assert _word(gen, a) == 0x7100091f, hex(_word(gen, a))  # cmp w8, #2
++    return ('{ uint32_t v = (LD32(c->x[19] + 0x18) == 8u) ? 1u : (uint32_t)c->x[8]; '
++            'subs32(c, v, 2u); }')
++
++
++def _hold_dish_ungrab(gen, a):
++    w = _word(gen, a)
++    assert (w & 0x9f00001f) == 0x90000018, hex(w)  # adrp x24, <page>
++    page = adrp_page(w, a)
++    return (f'{{ extern void rt_dish_restore_ungrab(uint64_t); rt_dish_restore_ungrab(c->x[23]); '
++            f'c->x[24] = {page:#x}ull; }}')
++
++
+ PATCHES = {
+     'silent_link': _silent_link,
+     'hero_soul_wind': _hero_soul_wind,
+@@ -1712,6 +1760,16 @@ PATCHES = {
+     'game_gamedata_work': _game_heap_pick(0x52a00800, 0, 0x400000, 0xc00000),    # mov w0, #0x400000
+     'game_gamedata_heap': _game_heap_pick(0x52a01e00, 0, 0xf00000, 0x1280000),   # mov w0, #0xf00000
+     'game_save_area': _game_heap_pick(0x52a00a00, 0, 0x500000, 0x780000),        # mov w0, #0x500000
++    'food_limit_cannot_get': _food_limit_cmp(0x7100f11f, 8, False),              # cmp w8, #0x3c
++    'food_limit_is_full': _food_limit_cmp(0x7100f01f, 0, False),                 # cmp w0, #0x3c
++    'food_limit_save': _food_limit_cmp(0x7100ec3f, 1, True),                     # cmp w1, #0x3b
++    'food_limit_cat_cap': _food_limit_cmp(0x7100ee7f, 19, True),                 # cmp w19, #0x3b
++    'save_mgr_buf_size': _save_mgr_buf_size,                                     # movk x9, #0x10, lsl #48
++    'save_mgr_retry_buf': _save_mgr_retry_buf,                                   # mov w0, #0x100000
++    'hold_dish_popup': _hold_dish_popup,                                         # cmp w0, #8
++    'hold_dish_grab_type': _hold_dish_grab_type,                                 # cmp w8, #7
++    'hold_dish_grab_val': _hold_dish_grab_val,                                   # cmp w8, #2
++    'hold_dish_ungrab': _hold_dish_ungrab,                                       # adrp x24, ...
+     'menu_wrap': _menu_wrap,
+     'act_hold': _act_query(0),
+     'act_trig': _act_query(1),
