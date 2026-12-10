@@ -855,3 +855,17 @@ PARTNERS = [
         ),
     },
 ]
+
+# Auto-load live edits from partners_data.json (written by dialogue_editor.py) if present!
+import json as _json
+import os as _os
+_JSON_PATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'partners_data.json')
+if _os.path.exists(_JSON_PATH):
+    with open(_JSON_PATH, 'r', encoding='utf-8') as _f:
+        _jd = _json.load(_f)
+    if 'purah' in _jd:
+        PURAH_DIALOGUE.update(_jd['purah'])
+    if 'kass_walkin_spot' in _jd:
+        KASS_WALKIN_SPOT.update(_jd['kass_walkin_spot'])
+    if 'partners' in _jd:
+        PARTNERS[:] = _jd['partners']

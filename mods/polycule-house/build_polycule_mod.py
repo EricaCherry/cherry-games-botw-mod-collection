@@ -844,7 +844,9 @@ def build_vanilla_partner_hook(p: dict, msg_files: dict, linkle_map: dict):
     intro = p['intro']
 
     # Build the 3-step charismatic dating tree (all choices <= 22 chars!)
-    fl_date_on = fb.add_flag_on(flag_date, nxt=None, hint='dateon')
+    # Fire BOTH Poly_<Key>_Activated (for BotW Side Quest banner!) and Poly_<Key>_Date (for map spawn!)
+    fl_act_on = fb.add_flag_on(f'Poly_{key}_Activated', nxt=None, hint='acton')
+    fl_date_on = fb.add_flag_on(flag_date, nxt=fl_act_on, hint='dateon')
     accept_ev, _ = fb.add_talk_pages(npc, intro['accept'], nxt=fl_date_on, close_last=True, hint='acc')
     fail3_ev, _ = fb.add_talk_pages(npc, intro['fail3'], nxt=None, close_last=True, hint='f3')
     q3_ev = fb.add_choice_prompt(
@@ -882,10 +884,9 @@ def build_vanilla_partner_hook(p: dict, msg_files: dict, linkle_map: dict):
 
     # Pick natural integration strategy!
     targets = NATURAL_CHOICE_TARGETS.get(npc)
+    default_btn = "Flirt with Ramella!" if npc == 'Npc_Goron018' else f"Ask {p['name']} out?"
+    btn = p.get('menu_btn') or default_btn
     if targets:
-        btn = f"Ask {p['name']} out?"
-        if npc == 'Npc_Goron018':
-            btn = "Flirt with Ramella!"
         n_exp = expand_vanilla_choices(
             flow, fb, npc, van_entries, linkle_entries,
             targets, btn, romance_entry,
@@ -895,7 +896,7 @@ def build_vanilla_partner_hook(p: dict, msg_files: dict, linkle_map: dict):
         if npc == 'Npc_Road_011' or n_exp == 0:
             post_new = fb.add_choice_prompt(
                 npc, "Care to talk a little longer?",
-                [f"Ask {p['name']} out?", "See ya!"],
+                [btn, "See ya!"],
                 {0: q1_ev, 1: None}, cancel_idx=1, hint='postn'
             )
             post_dat = fb.add_choice_prompt(
@@ -913,7 +914,7 @@ def build_vanilla_partner_hook(p: dict, msg_files: dict, linkle_map: dict):
         # 0 vanilla choices -> play 100% original greeting FIRST, then offer natural short choice!
         post_new = fb.add_choice_prompt(
             npc, "Care to stay and chat a moment?",
-            [f"Ask {p['name']} out?", "See ya!"],
+            [btn, "See ya!"],
             {0: q1_ev, 1: None}, cancel_idx=1, hint='postn'
         )
         post_dat = fb.add_choice_prompt(
@@ -1024,7 +1025,8 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
     dl = p['date_lines']
     fin_ev = fb.add_fade_in(nxt=None, hint='fin')
     wait_ev = fb.add_wait(30, nxt=fin_ev, hint='wt')
-    home_on_ev = fb.add_flag_on(flag_home, nxt=wait_ev, hint='hon')
+    qfin_on_ev = fb.add_flag_on(f'Poly_{key}_Finish', nxt=wait_ev, hint='qfon')
+    home_on_ev = fb.add_flag_on(flag_home, nxt=qfin_on_ev, hint='hon')
     fout_ev = fb.add_fade_out(nxt=home_on_ev, hint='fout')
 
     if 'kass_divorce' in p:
@@ -1049,7 +1051,7 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
     need_gem_ev, _ = fb.add_talk_pages(actor_name, dl['need_gem'], nxt=None, close_last=True, hint='ngem')
 
     take_primary = fb.add_inc_item(p['gem_actor'], -1, nxt=confess_ev, hint='tgem')
-    gem_btn = f"Gift {p['gem_name']}!"
+    gem_btn = p.get('gift_btn') or f"Gift {p['gem_name']}!"
     offer_primary = fb.add_choice_prompt(
         actor_name, dl['offer_gem'],
         [gem_btn, "Not just yet."],
@@ -1132,9 +1134,9 @@ def build_side_quests(msg_files: dict, ql_hdr, ql_nb, ql_extras):
     for p in PARTNERS:
         key = p['key']
         qname = f'Poly_{key}'
-        flag_date = f'Poly_{key}_Date'
+        flag_act = f'Poly_{key}_Activated'
         flag_dish = f'Poly_{key}_DishShown'
-        flag_home = f'Poly_{key}_Home'
+        flag_fin = f'Poly_{key}_Finish'
         dx, _, dz = p['date_pos']
         loc = VALID_QUEST_LOC.get(p['quest_loc'], 'Hateno')
 
@@ -1161,7 +1163,7 @@ def build_side_quests(msg_files: dict, ql_hdr, ql_nb, ql_extras):
                         'AttentionOff': False,
                         'MessageName': 'Desc',
                         'Name': 'Ready',
-                        'NextFlag': flag_date,
+                        'NextFlag': flag_act,
                         'UpdateStep': True,
                     }),
                     oead.byml.Hash({
@@ -1177,7 +1179,7 @@ def build_side_quests(msg_files: dict, ql_hdr, ql_nb, ql_extras):
                         'IndicatorActors': ind,
                         'MessageName': 'Finish',
                         'Name': 'Finish',
-                        'NextFlag': flag_home,
+                        'NextFlag': flag_fin,
                         'UpdateStep': True,
                     }),
                 ]),
@@ -1185,30 +1187,23 @@ def build_side_quests(msg_files: dict, ql_hdr, ql_nb, ql_extras):
             })
             qp.append(q_entry)
 
-        # Build QuestMsg/QL_Poly_<Key>.msbt (exact BotW QuestMsg schema!)
+        # Build QuestMsg/QL_Poly_<Key>.msbt (reads custom text from partners_data.json if edited!)
         gem_note = f"{p['gem_name']} (or {p['gem_alt_name']})" if p.get('gem_alt_name') else p['gem_name']
-        desc_txt = wrap_botw_text(
+        desc_raw = p.get('quest_desc') or (
             f"{p['name']} agreed to meet you at {p['spot_name']}!\n\n"
-            f"Cook {p['dish_name']} ({p['dish_recipe']}), hold the 3D dish out in front of her, "
-            f"and gift her a {gem_note} to invite her home to Hateno Village.",
-            width=46
+            f"Cook her favorite dish, hold the 3D dish out in front of her, "
+            f"and bring a fitting gemstone to invite her home to Hateno Village."
         )
-        step1_txt = wrap_botw_text(
-            f"{p['name']} swooned over the {p['dish_name']} you showed her at {p['spot_name']}!\n\n"
-            f"Talk to her and gift her a {gem_note} to invite her to move into your Polycule House in Hateno Village.",
-            width=46
+        step1_raw = p.get('quest_step1') or (
+            f"{p['name']} loved the dish you showed her at {p['spot_name']}!\n\n"
+            f"Talk to her and gift her a {gem_note} to invite her to live at your house in Hateno Village."
         )
-        if 'kass_divorce' in p:
-            fin_txt = wrap_botw_text(
-                "After Kass walked in on your Flight Range date and amicably divorced Amali in dramatic verse, "
-                "Amali moved straight into your Polycule House in Hateno Village!",
-                width=46
-            )
-        else:
-            fin_txt = wrap_botw_text(
-                f"{p['name']} accepted your {p['gem_name']} and moved into your Polycule House in Hateno Village!",
-                width=46
-            )
+        fin_raw = p.get('quest_finish') or (
+            f"{p['name']} accepted your {p['gem_name']} and moved into your Polycule House in Hateno Village!"
+        )
+        desc_txt = wrap_botw_text(desc_raw, width=46)
+        step1_txt = wrap_botw_text(step1_raw, width=46)
+        fin_txt = wrap_botw_text(fin_raw, width=46)
 
         ql_entries = [
             (f'QL_{qname}_Name', encode_msbt_plain(p['quest_title'])),
@@ -1297,12 +1292,15 @@ def main():
             shutil.rmtree(d)
         os.makedirs(d, exist_ok=True)
 
-    # STEP 1: GameData flags
-    print('\n[1/7] Adding 45 persistent GameData bool flags to Pack/Bootup.pack...')
+    # STEP 1: GameData flags (ALL 6 per partner: _Ready, _Activated, _Finish, _Date, _DishShown, _Home with IsOneTrigger=True!)
+    print('\n[1/7] Adding 90 persistent GameData quest & romance bool flags to Pack/Bootup.pack...')
     all_flags = []
     for p in PARTNERS:
         k = p['key']
-        all_flags.extend([f'Poly_{k}_Date', f'Poly_{k}_DishShown', f'Poly_{k}_Home'])
+        all_flags.extend([
+            f'Poly_{k}_Ready', f'Poly_{k}_Activated', f'Poly_{k}_Finish',
+            f'Poly_{k}_Date', f'Poly_{k}_DishShown', f'Poly_{k}_Home',
+        ])
 
     boot_sarc = oead.Sarc(open(os.path.join(VAN_ROMFS, 'Pack', 'Bootup.pack'), 'rb').read())
     boot_w = oead.SarcWriter.from_sarc(boot_sarc)
@@ -1313,9 +1311,10 @@ def main():
     existing_bd = {str(e['DataName']) for e in bd2['bool_data']}
     for fn in all_flags:
         if fn not in existing_bd:
+            init_v = 1 if fn.endswith('_Ready') else 0
             bd2['bool_data'].append(oead.byml.Hash({
                 'DataName': fn, 'DeleteRev': oead.S32(-1), 'HashValue': s32_crc32(fn),
-                'InitValue': oead.S32(0), 'IsEventAssociated': False, 'IsOneTrigger': False,
+                'InitValue': oead.S32(init_v), 'IsEventAssociated': False, 'IsOneTrigger': True,
                 'IsProgramReadable': True, 'IsProgramWritable': True, 'IsSave': True,
                 'MaxValue': True, 'MinValue': False, 'ResetType': oead.S32(0),
             }))
