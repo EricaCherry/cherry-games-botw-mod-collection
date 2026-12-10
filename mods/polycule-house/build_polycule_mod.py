@@ -487,6 +487,43 @@ class FlowBuilder:
 # ==============================================================================
 # Natural In-Place Choice Expansion + End-of-Greeting Hook
 # ==============================================================================
+def base_msbt_preserving_linkle(lbl: str, van_entries: dict, linkle_entries: dict):
+    """Take Linkle text if present, but ALWAYS restore the original vanilla Choice tag so re-runs stay idempotent."""
+    van_raw = van_entries.get(lbl)
+    lnk_raw = linkle_entries.get(lbl)
+    if not lnk_raw or not van_raw:
+        return van_raw or lnk_raw
+    # Extract original vanilla choice tag (if any) and splice it onto lnk_raw
+    van_tag = None
+    k = 0
+    while k + 2 <= len(van_raw):
+        u = struct.unpack_from('<H', van_raw, k)[0]
+        if u == 0: break
+        if u == 0x000E and k + 8 <= len(van_raw):
+            g, t, dlen = struct.unpack_from('<HHH', van_raw, k + 2)
+            if g == 1 and t in (4, 5, 6):
+                van_tag = van_raw[k:k + 8 + dlen]
+                break
+            k += 8 + dlen
+        elif u == 0x000F: k += 6
+        else: k += 2
+    if van_tag is None:
+        return lnk_raw
+    # Replace whatever choice tag is in lnk_raw with the pristine vanilla choice tag
+    k = 0
+    while k + 2 <= len(lnk_raw):
+        u = struct.unpack_from('<H', lnk_raw, k)[0]
+        if u == 0: break
+        if u == 0x000E and k + 8 <= len(lnk_raw):
+            g, t, dlen = struct.unpack_from('<HHH', lnk_raw, k + 2)
+            if g == 1 and t in (4, 5, 6):
+                return lnk_raw[:k] + van_tag + lnk_raw[k + 8 + dlen:]
+            k += 8 + dlen
+        elif u == 0x000F: k += 6
+        else: k += 2
+    return van_raw
+
+
 def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
                            van_entries: dict, linkle_entries: dict,
                            target_sw_names, new_btn_text: str, new_branch_ev: Event,
@@ -537,7 +574,7 @@ def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
             for _, lbl in feeders:
                 if lbl in patched_labels:
                     continue
-                base_raw = fb.msbt.get(lbl) or linkle_entries.get(lbl) or van_entries.get(lbl)
+                base_raw = base_msbt_preserving_linkle(lbl, van_entries, linkle_entries)
                 if not base_raw:
                     continue
                 upd, _ = rewrite_choice_tag_in_raw(
@@ -563,7 +600,7 @@ def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
             for _, lbl in feeders:
                 if lbl in patched_labels:
                     continue
-                base_raw = fb.msbt.get(lbl) or linkle_entries.get(lbl) or van_entries.get(lbl)
+                base_raw = base_msbt_preserving_linkle(lbl, van_entries, linkle_entries)
                 if not base_raw:
                     continue
                 upd, _ = rewrite_choice_tag_in_raw(
@@ -589,7 +626,7 @@ def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
             for _, lbl in feeders:
                 if lbl in patched_labels:
                     continue
-                base_raw = fb.msbt.get(lbl) or linkle_entries.get(lbl) or van_entries.get(lbl)
+                base_raw = base_msbt_preserving_linkle(lbl, van_entries, linkle_entries)
                 if not base_raw:
                     continue
                 upd, old_ids = rewrite_choice_tag_in_raw(
@@ -1399,9 +1436,8 @@ def main():
     )
     for unit, new_objs in sorted(unit_additions.items()):
         src_map = os.path.join(VAN_AOC1, 'Map', 'MainField', unit, f'{unit}_Static.smubin')
-        doc = oead.byml.from_binary(oead.yaz0.decompress(open(src_map, 'rb').read()))
-        if 'Objs' not in doc:
-            raise RuntimeError(f'No Objs in {src_map}: keys={list(doc.keys())}')
+        raw_smubin = bytes(oead.yaz0.decompress(open(src_map, 'rb').read()))
+        doc = oead.byml.from_binary(raw_smubin)
         objs_arr = doc['Objs']
         for obj in new_objs:
             objs_arr.append(obj)
