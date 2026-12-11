@@ -972,10 +972,26 @@ def make_stationary_baischedule(wait_as: str = 'Wait') -> bytes:
         'ReturnActionRainTimeAfterTalk': oead.S32(-1), 'ReturnActionTimeAfterTalk': oead.S32(-1),
         'ReturnMoveTimeAfterTalk': oead.S32(60), 'SleepOnBed': False, 'StartTime': oead.S32(0),
         'WaitAnchorASName': wait_as, 'WaitAnchorRainASName': wait_as,
-        'WaitEquipment': 'Invisible', 'WaitGreetingType': 'NotAndNot',
-        'WaitPosture': oead.S32(0), 'WaitReactionType': oead.S32(0), 'WaitTalkTurn': oead.S32(2),
+        'WaitEquipment': 'Invisible', 'WaitForScheduleMoveASName': 'Wait',
+        'WaitGreetingType': 'NotAndNot', 'WaitPosture': oead.S32(0),
+        'WaitRainEquipment': 'Invisible', 'WaitRainPosture': oead.S32(0),
+        'WaitRainReactionType': oead.S32(0), 'WaitRainTalkTurn': oead.S32(2),
+        'WaitReactionType': oead.S32(0), 'WaitTalkTurn': oead.S32(2),
     })
-    doc = oead.byml.Hash({'DefaultTimeline': oead.byml.Hash({'Nodes': oead.byml.Array([node])})})
+    trigger_events = oead.byml.Array([
+        oead.byml.Hash({
+            'EvflEntry': 'Talk',
+            'IsPauseOtherActors': True,
+            'Trigger': 'Talk',
+        })
+    ])
+    doc = oead.byml.Hash({
+        'DefaultTimeline': oead.byml.Hash({
+            'Nodes': oead.byml.Array([node]),
+            'TriggerEvents': trigger_events,
+        }),
+        'DisplayDistanceMode': 'Auto',
+    })
     return oead.byml.to_binary(doc, big_endian=False, version=2)
 
 
