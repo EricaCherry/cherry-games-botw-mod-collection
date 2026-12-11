@@ -348,6 +348,14 @@ class FlowBuilder:
             a.identifier = ActorIdentifier(name, sub_name)
             a.argument_name = ''
             a.argument_entry_point = make_index(None)
+            # BotW requires standard actor spawn params (especially for Fader!) so EventMgr binds the actor!
+            pc = Container()
+            pc.data = {
+                'CreateMode': 0, 'IsGrounding': False, 'IsWorld': False,
+                'PosX': 0.0, 'PosY': 0.0, 'PosZ': 0.0,
+                'RotX': 0.0, 'RotY': 0.0, 'RotZ': 0.0,
+            }
+            a.params = pc
             self.fc.actors.append(a)
             self._actors[key] = a
         return self._actors[key]
@@ -494,11 +502,14 @@ class FlowBuilder:
     def add_inc_item(self, item_name: str, delta: int, nxt: Event = None, hint: str = 'inc') -> Event:
         return self.add_action('EventSystemActor', 'Demo_IncreasePorchItem', {'PorchItemName': item_name, 'Value': delta, 'IsWaitFinish': True}, nxt=nxt, hint=hint)
 
-    def add_fade_out(self, nxt: Event = None, hint: str = 'fout') -> Event:
-        return self.add_action('Fader', 'Demo_FadeOut', {'IsWaitFinish': True, 'Frame': 0, 'Color': 1, 'DispMode': 'Auto'}, nxt=nxt, hint=hint)
+    def add_close_msg(self, nxt: Event = None, hint: str = 'cmsg') -> Event:
+        return self.add_action('EventSystemActor', 'Demo_CloseMessageDialog', {'IsWaitFinish': True}, nxt=nxt, hint=hint)
 
-    def add_fade_in(self, nxt: Event = None, hint: str = 'fin') -> Event:
-        return self.add_action('Fader', 'Demo_FadeIn', {'IsWaitFinish': True, 'Frame': 0, 'Color': 1, 'DispMode': 'Auto'}, nxt=nxt, hint=hint)
+    def add_fade_out(self, nxt: Event = None, hint: str = 'fout', frame: int = 2) -> Event:
+        return self.add_action('Fader', 'Demo_FadeOut', {'IsWaitFinish': True, 'Frame': frame, 'Color': 1, 'DispMode': ''}, nxt=nxt, hint=hint)
+
+    def add_fade_in(self, nxt: Event = None, hint: str = 'fin', frame: int = 2) -> Event:
+        return self.add_action('Fader', 'Demo_FadeIn', {'IsWaitFinish': True, 'Frame': frame, 'Color': 1, 'DispMode': ''}, nxt=nxt, hint=hint)
 
     def add_wait(self, frames: int, nxt: Event = None, hint: str = 'wait') -> Event:
         return self.add_action('EventSystemActor', 'Demo_WaitFrame', {'Frame': frames, 'IsWaitFinish': True}, nxt=nxt, hint=hint)
@@ -1159,8 +1170,9 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
         dl.get('naked_fade_1') or "...Oh!! Linkle...!!",
         nxt=nk_w2, close_last=True, hint='nkf1', sound2_hex=v_gasp
     )
-    nk_w1 = fb.add_wait(20, nxt=nk_f1_ev, hint='nkw1')
-    naked_scene_ev = fb.add_fade_out(nxt=nk_w1, hint='nkfout')
+    nk_w1 = fb.add_wait(25, nxt=nk_f1_ev, hint='nkw1')
+    nk_fout = fb.add_fade_out(nxt=nk_w1, hint='nkfout', frame=2)
+    naked_scene_ev = fb.add_close_msg(nxt=nk_fout, hint='nkcls')
 
     # Clothed Date Menu (3 options)
     menu_clothed = fb.add_choice_prompt(
