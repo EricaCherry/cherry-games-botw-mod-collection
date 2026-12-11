@@ -12,6 +12,7 @@ v2:
     so real BotW Side Quest Started / Updated / Complete golden banners, chimes, Adventure Log entries,
     and yellow map markers fire automatically!
 """
+import gc
 import io
 import os
 import shutil
@@ -247,19 +248,37 @@ def paginate_botw_text(text: str, max_lines: int = 3, width: int = 44):
     return ['\n'.join(wrapped[i:i + max_lines]) for i in range(0, len(wrapped), max_lines)]
 
 
-def encode_msbt_plain(text: str) -> bytes:
-    return text.encode('utf-16-le') + b'\x00\x00'
+def encode_msbt_plain(text: str, sound2_hex: str = None) -> bytes:
+    prefix = b''
+    if sound2_hex:
+        b = bytes.fromhex(sound2_hex)
+        prefix = struct.pack('<HHHH', 0x000E, 3, 1, len(b)) + b
+    return prefix + text.encode('utf-16-le') + b'\x00\x00'
 
 
-def encode_msbt_with_choice(text: str, choice_ids, cancel_idx=None) -> bytes:
+def encode_msbt_with_choice(text: str, choice_ids, cancel_idx=None, sound2_hex: str = None) -> bytes:
     n = len(choice_ids)
     assert n in (2, 3, 4)
     tag_type = {2: 4, 3: 5, 4: 6}[n]
     if cancel_idx is None:
         cancel_idx = n - 1
+    prefix = b''
+    if sound2_hex:
+        b = bytes.fromhex(sound2_hex)
+        prefix = struct.pack('<HHHH', 0x000E, 3, 1, len(b)) + b
     payload = struct.pack(f'<{n}HBB', *choice_ids, 0, cancel_idx)
     tag = struct.pack('<HHHH', 0x000E, 1, tag_type, len(payload)) + payload
-    return text.encode('utf-16-le') + tag + b'\x00\x00'
+    return prefix + text.encode('utf-16-le') + tag + b'\x00\x00'
+
+
+# Species-matched expressive BotW Sound2 voice tags (flustered_gasp, warm_giggle, blush_after)
+SPECIES_VOICE_TAGS = {
+    'Sheikah': ('0a2a', '0501', '0414'),
+    'Gerudo':  ('0414', '0825', '0825'),
+    'Hylian':  ('0402', '0700', '0700'),
+    'Zora':    ('0901', '0010', '0010'),
+    'Rito':    ('0413', '0109', '0109'),
+}
 
 
 def rewrite_choice_tag_in_raw(raw_entry: bytes, transform_fn):
@@ -421,18 +440,19 @@ class FlowBuilder:
         return ev
 
     def add_talk_pages(self, speaker: str, text: str, nxt: Event = None, close_last: bool = True,
-                       choice_texts=None, choice_cancel_idx=None, hint: str = 'say'):
+                       choice_texts=None, choice_cancel_idx=None, hint: str = 'say', sound2_hex: str = None):
         pages = paginate_botw_text(text, max_lines=3, width=44)
         choice_ids = self.alloc_choice_labels(choice_texts) if choice_texts else None
         ev_list = []
         for idx, page in enumerate(pages):
             is_last = (idx == len(pages) - 1)
             lbl = self._new_msg_lbl(hint)
+            s2 = sound2_hex if idx == 0 else None
             if is_last and choice_ids is not None:
-                self.msbt[lbl] = encode_msbt_with_choice(page, choice_ids, cancel_idx=choice_cancel_idx)
+                self.msbt[lbl] = encode_msbt_with_choice(page, choice_ids, cancel_idx=choice_cancel_idx, sound2_hex=s2)
                 close_flag = False
             else:
-                self.msbt[lbl] = encode_msbt_plain(page)
+                self.msbt[lbl] = encode_msbt_plain(page, sound2_hex=s2)
                 close_flag = close_last if is_last else False
             ev = self.add_action(
                 speaker, 'Demo_Talk',
@@ -452,13 +472,13 @@ class FlowBuilder:
         return ev_list[0], ev_list[-1]
 
     def add_choice_prompt(self, speaker: str, prompt_text: str, choice_texts, case_events: dict,
-                          cancel_idx=None, hint: str = 'ch') -> Event:
+                          cancel_idx=None, hint: str = 'ch', sound2_hex: str = None) -> Event:
         n = len(choice_texts)
         qry = {2: 'GeneralChoice2', 3: 'GeneralChoice3', 4: 'GeneralChoice4'}[n]
         sw = self.add_switch('EventSystemActor', qry, case_events, params_dict=None, hint=hint + '_sw')
         first, _ = self.add_talk_pages(
             speaker, prompt_text, nxt=sw, close_last=False,
-            choice_texts=choice_texts, choice_cancel_idx=cancel_idx, hint=hint
+            choice_texts=choice_texts, choice_cancel_idx=cancel_idx, hint=hint, sound2_hex=sound2_hex
         )
         return first
 
@@ -1073,13 +1093,84 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
     else:
         chk_gem = fb.add_has_item(p['gem_actor'], 1, on_yes=offer_primary, on_no=need_gem_ev, hint='hgem')
 
-    swoon_ev, _ = fb.add_talk_pages(actor_name, dl['swoon'], nxt=chk_gem, close_last=False, hint='swn')
-    hold_it_ev, _ = fb.add_talk_pages(actor_name, dl['hold_it'], nxt=None, close_last=True, hint='hld')
+    # --- DATE MENU MODE (Poly_<Key>_Home == False) ---
+    # Interactive A/B/C date hub:
+    #   A. "A snack!"       -> checks 3D dish shown -> swoon / hold-it / subtle craving hint
+    #   B. "A gift!"        -> requires snack first -> checks gemstone -> confession (+ Kass divorce!) -> move in
+    #   C. "Come closer..." -> ONLY when Linkle is stripped to base outfit (CheckPlayerState 0 == 1)!
+    #                          Blushes -> FadeOut -> real character voice clips in the dark -> FadeIn -> blush aftermath!
+    #   D. "Enjoy the view."
+    v_gasp, v_giggle, v_after = SPECIES_VOICE_TAGS.get(p['species'], ('0414', '0700', '0700'))
+
+    # Branch A: "A snack!"
+    swoon_ev, _ = fb.add_talk_pages(actor_name, dl['swoon'], nxt=None, close_last=True, hint='swn', sound2_hex=v_giggle)
+    hold_it_ev, _ = fb.add_talk_pages(actor_name, dl['hold_it'], nxt=None, close_last=True, hint='hld', sound2_hex=v_gasp)
     greet_ev, _ = fb.add_talk_pages(actor_name, dl['greet'], nxt=None, close_last=True, hint='grt')
     chk_pouch_dish = fb.add_has_item(p['dish_actor'], 1, on_yes=hold_it_ev, on_no=greet_ev, hint='hdsh')
+    snack_branch = fb.add_check_flag(flag_dish, on_true=swoon_ev, on_false=chk_pouch_dish, hint='cdsh')
 
-    chk_dish_shown = fb.add_check_flag(flag_dish, on_true=swoon_ev, on_false=chk_pouch_dish, hint='cdsh')
-    chk_home = fb.add_check_flag(flag_home, on_true=home_time_sw, on_false=chk_dish_shown, hint='chom')
+    # Branch B: "A gift!" (requires 3D snack shown first -> then gemstone check -> confession & move-in!)
+    snack_first_ev, _ = fb.add_talk_pages(
+        actor_name,
+        dl.get('snack_need_first') or "Ooh, a gift? Let's share a warm snack first—I'd love to see what you cooked!",
+        nxt=None, close_last=True, hint='snkf'
+    )
+    gift_branch = fb.add_check_flag(flag_dish, on_true=chk_gem, on_false=snack_first_ev, hint='cgft')
+
+    # Branch View: "Enjoy the view."
+    view_ev, _ = fb.add_talk_pages(
+        actor_name,
+        dl.get('view_line') or f"Just taking in the view at {p['spot_name']} with you feels wonderful, Linkle!",
+        nxt=None, close_last=True, hint='view'
+    )
+
+    # Branch C (Stripped outfit!): Fade to black -> character voice clips -> Fade back in -> blush aftermath!
+    nk_after_ev, _ = fb.add_talk_pages(
+        actor_name,
+        dl.get('naked_after') or "*blushes furiously* ...M-my heart is still racing, Linkle!!",
+        nxt=None, close_last=True, hint='nkaft', sound2_hex=v_after
+    )
+    nk_fin_ev = fb.add_fade_in(nxt=nk_after_ev, hint='nkfin')
+    nk_w3 = fb.add_wait(30, nxt=nk_fin_ev, hint='nkw3')
+    nk_f2_ev, _ = fb.add_talk_pages(
+        actor_name,
+        dl.get('naked_fade_2') or "...♥ ...Linkle...",
+        nxt=nk_w3, close_last=True, hint='nkf2', sound2_hex=v_giggle
+    )
+    nk_w2 = fb.add_wait(25, nxt=nk_f2_ev, hint='nkw2')
+    nk_f1_ev, _ = fb.add_talk_pages(
+        actor_name,
+        dl.get('naked_fade_1') or "...Oh!! Linkle...!!",
+        nxt=nk_w2, close_last=True, hint='nkf1', sound2_hex=v_gasp
+    )
+    nk_w1 = fb.add_wait(20, nxt=nk_f1_ev, hint='nkw1')
+    naked_scene_ev = fb.add_fade_out(nxt=nk_w1, hint='nkfout')
+
+    # Clothed Date Menu (3 options)
+    menu_clothed = fb.add_choice_prompt(
+        actor_name,
+        dl.get('menu_greet') or "Oh, Linkle! I'm so glad you came! Finally we're alone... What should we do?!",
+        ["A snack!", "A gift!", "Enjoy the view."],
+        {0: snack_branch, 1: gift_branch, 2: view_ev},
+        cancel_idx=2, hint='dmenu'
+    )
+
+    # Stripped Date Menu (4 options — reacts with blush + voice clip, unlocks "Come closer..."!)
+    menu_naked = fb.add_choice_prompt(
+        actor_name,
+        dl.get('naked_react') or "...L-Linkle... y-you're...!! *blushes bright red*",
+        ["A snack!", "A gift!", "Come closer...", "Enjoy the view."],
+        {0: snack_branch, 1: gift_branch, 2: naked_scene_ev, 3: view_ev},
+        cancel_idx=3, hint='nmenu', sound2_hex=v_gasp
+    )
+
+    chk_naked = fb.add_switch(
+        'EventSystemActor', 'CheckPlayerState',
+        {1: menu_naked, 0: menu_clothed},
+        {'PlayerState': 0},
+        hint='chknk'
+    )
+    chk_home = fb.add_check_flag(flag_home, on_true=home_time_sw, on_false=chk_naked, hint='chom')
 
     init_ev = fb.add_subflow(
         'InitTalk', 'InitTalk',
@@ -1334,9 +1425,32 @@ def main():
     _, sd_bytes = sd_w.write()
     boot_w.files['GameData/savedataformat.ssarc'] = oead.yaz0.compress(sd_bytes)
 
+    # CRITICAL: Register ALL 16 custom Npc_Poly_*<Talk> entries in Event/EventInfo.product.sbyml
+    # so BotW displays the A-button "Talk" prompt on every date spot & Polycule House resident!
+    ei_raw = bytes(oead.yaz0.decompress(boot_sarc.get_file('Event/EventInfo.product.sbyml').data))
+    ei_doc = oead.byml.from_binary(ei_raw)
+    poly_event_names = [f"Npc_Poly_{p['key']}" for p in PARTNERS] + ['Npc_Poly_Kass']
+    for ename in poly_event_names:
+        ekey = f'{ename}<Talk>'
+        ei_doc[ekey] = oead.byml.Hash({
+            'exist_enable_camera_input': True,
+            'is_timeline': False,
+            'mode': 'Seamless',
+            'subfile': oead.byml.Array([
+                oead.byml.Hash({'file': 'InitTalk.bfevfl'}),
+                oead.byml.Hash({'file': 'Common.bfevfl'}),
+            ]),
+        })
+    boot_w.files['Event/EventInfo.product.sbyml'] = oead.yaz0.compress(
+        oead.byml.to_binary(ei_doc, big_endian=False, version=2)
+    )
+    print(f'  Registered {len(poly_event_names)} Npc_Poly_*<Talk> entries in EventInfo.product.sbyml')
+
     os.makedirs(os.path.join(BASE_STAGE, 'Pack'), exist_ok=True)
     _, boot_bytes = boot_w.write()
     open(os.path.join(BASE_STAGE, 'Pack', 'Bootup.pack'), 'wb').write(boot_bytes)
+    del boot_sarc, boot_w, gd_sarc, gd_w, bd2, sd_sarc, sd_w, sf3, ei_doc, boot_bytes, gd_bytes, sd_bytes
+    gc.collect()
 
     # STEP 2: Load vanilla Msg_USen + Linkle_Dialogue_Fix_EN text overrides
     print('\n[2/7] Loading vanilla Msg_USen & Linkle_Dialogue_Fix_EN text...')
@@ -1413,7 +1527,8 @@ def main():
     _, usen_bytes = usen_w.write()
     open(os.path.join(BASE_STAGE, 'Pack', 'Bootup_USen.pack'), 'wb').write(usen_bytes)
 
-    # STEP 6: Map placements
+    # STEP 6: Map placements (force clean gc first so oead BYML parsing is 100% deterministic!)
+    gc.collect()
     print('\n[6/7] Placing 15 date spots (+ Kass!) & 15 Polycule House residents...')
     unit_additions = {}
     for p in PARTNERS:
@@ -1437,13 +1552,18 @@ def main():
     for unit, new_objs in sorted(unit_additions.items()):
         src_map = os.path.join(VAN_AOC1, 'Map', 'MainField', unit, f'{unit}_Static.smubin')
         raw_smubin = bytes(oead.yaz0.decompress(open(src_map, 'rb').read()))
+        # Use pure-oead byml roundtrip; retry once after gc if oead's string table cache glitches
         doc = oead.byml.from_binary(raw_smubin)
+        if 'Objs' not in doc:
+            gc.collect()
+            doc = oead.byml.from_binary(raw_smubin)
         objs_arr = doc['Objs']
         for obj in new_objs:
             objs_arr.append(obj)
         dst_map = os.path.join(DLC_STAGE, 'Map', 'MainField', unit, f'{unit}_Static.smubin')
         os.makedirs(os.path.dirname(dst_map), exist_ok=True)
         open(dst_map, 'wb').write(oead.yaz0.compress(oead.byml.to_binary(doc, big_endian=False, version=2)))
+        del doc, raw_smubin
 
     # STEP 7: Zip
     print('\n[7/7] Packaging Polycule_House_Switch.zip...')

@@ -78,7 +78,14 @@
         "swoon": "Oh, Sav'orq... Look at that gorgeous Creamy Heart Soup!! You really cooked that just for me up here by Lover's Pond! My heart is pounding!",
         "need_gem": "Just one more thing to seal our vow, Linkle... Bring me a blazing crimson gem that burns like desert fire, and I'll pack my bags for Hateno!",
         "offer_gem": "Whoa—is that fiery crimson stone really for me, Linkle?!",
-        "confess": "A Ruby as fierce as you are! Vasaaq, Linkle—you've completely won me over! Head back to your house in Hateno Village. I'm moving in to join you and the girls!"
+        "confess": "A Ruby as fierce as you are! Vasaaq, Linkle—you've completely won me over! Head back to your house in Hateno Village. I'm moving in to join you and the girls!",
+        "menu_greet": "Linkle! You actually climbed all the way up here for me! Finally we're alone... What should we do?!",
+        "snack_need_first": "Ooh, eager with a gift already? Feed a hungry Gerudo first, cutie—then we'll talk keepsakes!",
+        "view_line": "Look at Lover's Pond sparkling below us... Worth every step of that climb with you, Linkle!",
+        "naked_react": "WHOA—Linkle!! Bold move, little vai!! *grins and blushes*",
+        "naked_fade_1": "Hah—oh!! Linkle...!",
+        "naked_fade_2": "...Sav'orq... ♥ ...You're trouble...",
+        "naked_after": "*fans her flushed cheeks laughing* Hah!! You've got more fire than half of Gerudo Town, Linkle!"
       },
       "home_lines": [
         "Sav'otta, Linkle! Nothing beats waking up in a house full of gorgeous women and a dining table big enough for a Gerudo feast!",
@@ -141,7 +148,14 @@
         "swoon": "YES!! Look at that Pepper Steak glistening in the ocean air! Strong, bold, and a phenomenal cook? I think I'm falling hard, Linkle!",
         "need_gem": "Seal the deal with a bright, fiery red stone, warrior, and I'll march all the way to your house in Hateno Village!",
         "offer_gem": "A blazing stone like ember-light?! Are you giving that to me right here by the sea, Linkle?",
-        "confess": "Sarqso, my fierce little vai! I'm done wandering the roads alone—I'm heading straight for your polycule house in Hateno Village! Save me a seat at that giant outdoor table!"
+        "confess": "Sarqso, my fierce little vai! I'm done wandering the roads alone—I'm heading straight for your polycule house in Hateno Village! Save me a seat at that giant outdoor table!",
+        "menu_greet": "Linkle! You braved the whole spiral for me! Finally we're alone by the sea... What should we do?!",
+        "snack_need_first": "Hold that gift, warrior—let's share a hot meal first! A Gerudo runs on spice and spirit!",
+        "view_line": "Crashing waves, salty breeze, and the strongest Hylian in the realm right beside me. Perfect.",
+        "naked_react": "Whoa there, warrior!! Trying to knock me off my guard?! *blushes furiously*",
+        "naked_fade_1": "H-hey!! Linkle...!",
+        "naked_fade_2": "...Mmm... ♥ ...Not bad at all...",
+        "naked_after": "*clears her throat, ears bright red* Ahem! Okay, you win this round, vai... Whew!"
       },
       "home_lines": [
         "Sav'otta, Linkle! Stretching out on the front lawn by this massive banquet table beats sleeping by a roadside fire any day!",
@@ -204,7 +218,14 @@
         "swoon": "Ohhh, look at the golden swirl on that Honey Crepe!! It's a work of art, Linkle! Nobody has ever spoiled me like this!",
         "need_gem": "Now present me with the brightest, most precious crystal stone in all of Hyrule, darling, and I'll follow you home to Hateno!",
         "offer_gem": "A dazzling crystal gem, just for me?! Linkle, are you sure?",
-        "confess": "It shines almost as bright as your smile! Sarqso, my darling—I'm heading straight for your house in Hateno Village! Our polycule is going to be legendary!"
+        "confess": "It shines almost as bright as your smile! Sarqso, my darling—I'm heading straight for your house in Hateno Village! Our polycule is going to be legendary!",
+        "menu_greet": "Linkle, darling! Look at this view—finally we're alone above the clouds! What should we do?!",
+        "snack_need_first": "A gift already? Oh, tempt me with something sweet to eat first, darling!",
+        "view_line": "Just you, me, and all of Akkala stretching out below us... Pure magic!",
+        "naked_react": "Oh my!! Linkle, you absolute romantic daredevil!! *blushes*",
+        "naked_fade_1": "Ohhh... Linkle...!",
+        "naked_fade_2": "...*giggles* ...♥ ...Don't stop...",
+        "naked_after": "*twirls her hair, beaming* Well! That certainly warmed up the mountain air, darling!"
       },
       "home_lines": [
         "Sav'otta, darling! Having breakfast out here at our huge banquet table with everyone is pure heaven!",
@@ -267,7 +288,14 @@
         "swoon": "Look how glossy and sweet those Honeyed Fruits are!! You really know how to treat a Gerudo right, Linkle!",
         "need_gem": "Bring me a golden gem that crackles like desert lightning, love, and I'll march right into your home in Hateno!",
         "offer_gem": "A gleaming golden gem?! Is that really for me, Linkle?",
-        "confess": "Like desert sunlight in my palm! Sarqso, Linkle—you're officially my favorite person in Hyrule! I'm heading to Hateno Village to move into our polycule house!"
+        "confess": "Like desert sunlight in my palm! Sarqso, Linkle—you're officially my favorite person in Hyrule! I'm heading to Hateno Village to move into our polycule house!",
+        "menu_greet": "Linkle! You made it up Spectacle Rock! Finally we're alone overlooking the desert... What should we do?!",
+        "snack_need_first": "Wait—let's share a sweet snack first! I've been craving fruit kissed with honey since we got up here!",
+        "view_line": "The whole desert shines like gold from up here... Almost as bright as you, Linkle.",
+        "naked_react": "H-hey!! Linkle, you're gonna make a Gerudo faint out here!! *blushes*",
+        "naked_fade_1": "Ooh—Linkle...!",
+        "naked_fade_2": "...♥ ...Smooth move, vai...",
+        "naked_after": "*laughs breathlessly* Sarqso, Linkle... My knees actually went weak for a second!"
       },
       "home_lines": [
         "Sav'otta, Linkle! Hateno's grass is a nice change from desert sand—especially with such wonderful company!",
@@ -330,7 +358,14 @@
         "swoon": "Eeeek!! Look how pretty that Wildberry Crepe is!! Best island picnic in all of Hyrule, hands down!",
         "need_gem": "If you have a lush green gem—or a lovely pearly ocean stone—I'd treasure it forever and move right into your house in Hateno!",
         "offer_gem": "Oh my goodness, is that sparkling gemstone really for me, Linkle?!",
-        "confess": "I'm never letting go of this—or of you!! Meet me back at your house in Hateno Village, Linkle! I can't wait to meet all the other girls in our polycule!"
+        "confess": "I'm never letting go of this—or of you!! Meet me back at your house in Hateno Village, Linkle! I can't wait to meet all the other girls in our polycule!",
+        "menu_greet": "Linkle!! You really came out to Tenoko Island! Finally we're alone by the waves... What should we do?!",
+        "snack_need_first": "Ooh, a surprise gift?! Wait—let's have our picnic snack first, I'm super hungry!",
+        "view_line": "Listening to the waves lap the shore with you is the most peaceful moment of my whole life!",
+        "naked_react": "E-eeek!! Linkle?! Out here on a deserted island?! *blushes pink*",
+        "naked_fade_1": "Heehee—oh!! Linkle...!",
+        "naked_fade_2": "...♥ ...So warm...",
+        "naked_after": "*giggles covering her cheeks* Goodness, Linkle! Best island getaway EVER!!"
       },
       "home_lines": [
         "Good morning, Linkle! The flowers around Hateno Village are so pretty—almost as pretty as our whole house!",
@@ -393,7 +428,14 @@
         "swoon": "WHOA!! Look at those Fried Bananas!! Sweet, warm, and crispy right beside the waterfall—you're amazing, Linkle!",
         "need_gem": "Hand me a stone that glows with eerie blue light in the jungle mist, and I'll pack up for your house in Hateno Village!",
         "offer_gem": "A softly glowing stone?! Are you gifting that to me, Linkle?",
-        "confess": "It glows just like my heart right now! Count me in, Linkle—I'm heading straight for Hateno Village to move into our polycule house!"
+        "confess": "It glows just like my heart right now! Count me in, Linkle—I'm heading straight for Hateno Village to move into our polycule house!",
+        "menu_greet": "Linkle! You made it up to Riola Spring! Finally we're alone in the mist... What should we do?!",
+        "snack_need_first": "A gift? Hold on—let's share a warm jungle treat first! Climbing waterfalls works up an appetite!",
+        "view_line": "Look how the waterfall mist catches the light... Feels like our own secret paradise!",
+        "naked_react": "WHOA!! Linkle, are we going skinny-dipping at Riola Spring?! *blushes*",
+        "naked_fade_1": "Haha—wait, Linkle...!",
+        "naked_fade_2": "...♥ ...Oh wow...",
+        "naked_after": "*grins bright red* Whew!! Forget Faron lightning—YOU'RE the real spark, Linkle!"
       },
       "home_lines": [
         "Morning, Linkle! Zero Faron thunderstorms and a whole yard full of cute girlfriends—I'm in paradise!",
@@ -456,7 +498,14 @@
         "swoon": "Gasp... It's the loveliest Carrot Cake I have ever seen, Miss Linkle! Eating sweets with you beneath the cherry blossoms... I could faint from happiness!",
         "need_gem": "If you bring a keepsake stone that glows softly in the twilight to seal our bond, I'll gather my courage and move into your home in Hateno Village!",
         "offer_gem": "That softly glowing stone in your hands... Is it truly for me, Miss Linkle?",
-        "confess": "Oh, Miss Linkle... I love you with all my heart!! Grandmother gave me her blessing—I'm moving into your house in Hateno Village to live with you and our wonderful polycule!"
+        "confess": "Oh, Miss Linkle... I love you with all my heart!! Grandmother gave me her blessing—I'm moving into your house in Hateno Village to live with you and our wonderful polycule!",
+        "menu_greet": "Oh, Linkle! I'm so glad you came! Finally we're alone... What should we do?!",
+        "snack_need_first": "Oh! A gift?! Wait—let's share a warm snack together first! I've been dreaming of a sweet treat from home...",
+        "view_line": "Watching the cherry blossoms drift down with you feels like a dream, Linkle... Take all the time you like!",
+        "naked_react": "...L-Linkle... y-you're...!! *blushes bright red*",
+        "naked_fade_1": "...Eep!! L-Linkle...!!",
+        "naked_fade_2": "...Oh... ♥ ...M-my heart...",
+        "naked_after": "*hides her bright red face behind her hands* ...Oh, Goddess... I'm never going to recover from that, Linkle!!"
       },
       "home_lines": [
         "Good morning, Linkle! I dusted your huge indoor table before sunrise—living together here makes me happier than words can say!",
@@ -519,7 +568,14 @@
         "swoon": "Oh, Linkle!! That Pumpkin Pie looks warm enough to melt the mountain breeze! My sister Claree is going to be so happy I found someone like you!",
         "need_gem": "Bring me a cool, serene blue gem like twilight skies to seal our promise, love, and I'll move right into your house in Hateno!",
         "offer_gem": "A radiant blue gem... Linkle, are you giving this to me?",
-        "confess": "It's like holding a piece of the twilight sky! Yes, Linkle—a thousand times yes! I'm heading to Hateno Village to live with you and Paya and everyone!"
+        "confess": "It's like holding a piece of the twilight sky! Yes, Linkle—a thousand times yes! I'm heading to Hateno Village to live with you and Paya and everyone!",
+        "menu_greet": "Linkle! You climbed all the way up Dueling Peaks for me! Finally we're alone... What should we do?!",
+        "snack_need_first": "Oh, a gift? Let's share a comforting warm snack first—my hands are chilly up here!",
+        "view_line": "You can almost see the fireflies glowing down in Kakariko from up here... So dreamy.",
+        "naked_react": "O-oh my!! Linkle, won't you catch a cold?! *blushes bright red*",
+        "naked_fade_1": "Ah—Linkle...!",
+        "naked_fade_2": "...♥ ...You're so warm...",
+        "naked_after": "*smiles shyly, glowing red* I guess we didn't need a campfire to stay warm after all, Linkle..."
       },
       "home_lines": [
         "Good morning, Linkle! Paya and I were just chatting by the indoor table—it feels so cozy having Kakariko family right here!",
@@ -582,7 +638,14 @@
         "swoon": "Flawless texture!! Look at that gleaming Egg Pudding!! You've got better taste than the royal jewelers of Hyrule, Linkle!",
         "need_gem": "Now dazzle a Gerudo gem expert with Hyrule's rarest, clearest crystal gemstone, and I'll pack my whole collection for Hateno!",
         "offer_gem": "A crystal-clear beauty?! Linkle, are you giving that priceless stone to me?",
-        "confess": "Zero flaws, infinite sparkle—just like you! Vasaaq, Linkle! I'm moving straight into your polycule house in Hateno Village—save me a sunny spot by the banquet table!"
+        "confess": "Zero flaws, infinite sparkle—just like you! Vasaaq, Linkle! I'm moving straight into your polycule house in Hateno Village—save me a sunny spot by the banquet table!",
+        "menu_greet": "Linkle! You found the secret hot spring! Finally we're alone in the steam... What should we do?!",
+        "snack_need_first": "A gem already? Spoil me with a silky sweet treat first, darling—then show me what sparkles!",
+        "view_line": "Steaming mineral springs surrounded by snowy pines... Pure 24-karat luxury with you.",
+        "naked_react": "Ohoho!! Ready to hop right into the hot spring with me, Linkle?! *winks & blushes*",
+        "naked_fade_1": "Mmm—oh!! Linkle...!",
+        "naked_fade_2": "...♥ ...Priceless...",
+        "naked_after": "*sighs happily, cheeks rosy* Better than every diamond in Goron City, sweetheart!"
       },
       "home_lines": [
         "Sav'otta, darling! Leaving Goron City's soot for Hateno's fresh mountain air—and this gorgeous crowd—is the best trade I ever made!",
@@ -645,7 +708,14 @@
         "swoon": "OH MY GOODNESS!! Look at that golden crust on your Apple Pie!! You really ARE the heroine of my dreams, Linkle!!",
         "need_gem": "Now gift me a gleaming green gem—or a pearly ocean stone—and I'll ride straight to Hateno Village to move in with you!",
         "offer_gem": "A sparkling gemstone from my heroine?! Is that really for me, Linkle?!",
-        "confess": "Best fairytale ending EVER!! I'm packing my satchel for Hateno Village right now—wait for me inside our cozy house, Linkle!"
+        "confess": "Best fairytale ending EVER!! I'm packing my satchel for Hateno Village right now—wait for me inside our cozy house, Linkle!",
+        "menu_greet": "Linkle!! My heroine really came to Washa's Bluff! Finally we're alone... What should we do?!",
+        "snack_need_first": "Ooh, a gift?! Let's share a cozy fairytale snack first—then sweep me off my feet!",
+        "view_line": "Standing under these giant mushroom trees with my heroine feels straight out of a storybook!",
+        "naked_react": "GASP!! Linkle—this chapter of our fairytale just got VERY exciting!! *blushes*",
+        "naked_fade_1": "Eeeek—Linkle...!!",
+        "naked_fade_2": "...♥ ...My heroine...",
+        "naked_after": "*clasps her hands, glowing pink* Oh my goodness... I'm definitely keeping THAT part in my diary!"
       },
       "home_lines": [
         "Good morning, my heroine! Living right inside your house in Hateno is even dreamier than Outskirt Stable!",
@@ -708,7 +778,14 @@
         "swoon": "WHOA!! That Fruitcake looks straight out of a palace banquet!! Ashai's textbook NEVER taught anything this romantic!",
         "need_gem": "Give me a bright golden gem to remember this desert oasis by, Linkle, and I'm moving straight to Hateno Village with you!",
         "offer_gem": "A bright golden stone?! Linkle, are you giving that to me?",
-        "confess": "I officially graduate from romance class with top honors! Sarqso, Linkle—I'm heading straight for your polycule house in Hateno Village!"
+        "confess": "I officially graduate from romance class with top honors! Sarqso, Linkle—I'm heading straight for your polycule house in Hateno Village!",
+        "menu_greet": "Linkle! You crossed the whole desert to meet me! Finally we're alone at the oasis... What should we do?!",
+        "snack_need_first": "Wait—let's share something sweet to eat first! Ashai's class never taught us to skip dessert!",
+        "view_line": "A hidden lush oasis at the edge of the world, just the two of us... Way better than class!",
+        "naked_react": "W-WHOA!! Linkle!! They DEFINITELY didn't cover this in Ashai's class!! *blushes*",
+        "naked_fade_1": "Oh!! Linkle...!",
+        "naked_fade_2": "...♥ ...A-plus...",
+        "naked_after": "*laughs breathlessly, bright red* Okay, forget the textbook—YOU'RE my new teacher, Linkle!"
       },
       "home_lines": [
         "Sav'otta, Linkle! Turns out real-life romance in Hateno beats sitting in Ashai's classroom a million times over!",
@@ -771,7 +848,14 @@
         "swoon": "Ohhh, Linkle!! That Fruit Pie smells even better than the Noble Canteen! You really know how to sweep a Gerudo off her feet!",
         "need_gem": "Present me with a blazing red stone to match my fire, darling, and I'll leave the canteen behind to move into your house in Hateno!",
         "offer_gem": "A fiery crimson stone, shimmering by the lake... Is that really for me, Linkle?",
-        "confess": "Cheers to us, my gorgeous heroine! Sarqso, Linkle—I'm heading straight for Hateno Village to join you and Pasha in our cozy polycule house!"
+        "confess": "Cheers to us, my gorgeous heroine! Sarqso, Linkle—I'm heading straight for Hateno Village to join you and Pasha in our cozy polycule house!",
+        "menu_greet": "Linkle! You came all the way to Hylia Island! Finally we're alone on the lake... What should we do?!",
+        "snack_need_first": "Ooh, a gift? Feed me something sweet and buttery first, gorgeous—then woo me with jewels!",
+        "view_line": "Water sparkling all around us, not a soul in sight... You really know how to plan a date!",
+        "naked_react": "Well HELLO, gorgeous!! Now THAT'S better than a Noble Pursuit!! *blushes*",
+        "naked_fade_1": "Ohhh... Linkle...!",
+        "naked_fade_2": "...♥ ...Intoxicating...",
+        "naked_after": "*winks, cheeks flushed* Whew! Careful, Linkle—keep that up and I'll never leave your side!"
       },
       "home_lines": [
         "Sav'otta, gorgeous! Waking up inside this cozy Hateno house beats a canteen hangover every single morning!",
@@ -834,7 +918,14 @@
         "swoon": "Magnificent!! That Creamy Seafood Soup is worthy of Zora royalty! Sharing a meal with you beside Lulu Lake is pure perfection!",
         "need_gem": "Offer me a shimmering blue gem clear as Zora waters to honor our bond, Linkle, and I'll journey to Hateno Village to make my home with you!",
         "offer_gem": "A radiant blue stone, clear as Zora waters... Are you truly gifting this to me, Linkle?",
-        "confess": "By the grace of the waters, my heart is yours across every tide! Wait for me at your house in Hateno Village, Linkle—I cannot wait to live with you and everyone!"
+        "confess": "By the grace of the waters, my heart is yours across every tide! Wait for me at your house in Hateno Village, Linkle—I cannot wait to live with you and everyone!",
+        "menu_greet": "Linkle! You ascended all the waterfalls to Lulu Lake! Finally we're alone... What should we do?!",
+        "snack_need_first": "A gift already? Pray, let us share a warm taste of the sea first—my heart and appetite are eager!",
+        "view_line": "The stillness of Lulu Lake mirrors the stars above... Sharing it with you is pure grace.",
+        "naked_react": "Oh!! Linkle—my scales are turning bright crimson!! *flustered Zora gasp*",
+        "naked_fade_1": "Ah—Linkle...!",
+        "naked_fade_2": "...♥ ...My word...",
+        "naked_after": "*touches her warm cheeks* Goodness, Linkle... Even Zora waters could not cool this blush!"
       },
       "home_lines": [
         "A bright morning to you, Linkle! Hateno's gentle rains feel wonderfully refreshing out here by the banquet table!",
@@ -897,7 +988,14 @@
         "swoon": "OH! Look at that gleaming Honeyed Apple!! Sweet, warm, and crisp in the mountain air—my heart is soaring, Linkle!",
         "need_gem": "Bring me a bright green gem—or a gleaming pearly stone—and I'll spread my wings straight for your house in Hateno Village!",
         "offer_gem": "A sparkling gem from my favorite Hylian?! Are you really giving this to me, Linkle?",
-        "confess": "My heart's doing barrel rolls!! Head back to Hateno Village, Linkle—I'll race the wind straight to our polycule house!"
+        "confess": "My heart's doing barrel rolls!! Head back to Hateno Village, Linkle—I'll race the wind straight to our polycule house!",
+        "menu_greet": "Linkle! You climbed all the way up Cuho Mountain! Finally we're alone in the sky... What should we do?!",
+        "snack_need_first": "Ooh, a gift? Let's share a sweet mountain snack first—the breeze up here makes me hungry!",
+        "view_line": "Look at Rito Village sparkling across the valley... Everything feels lighter up here with you!",
+        "naked_react": "Wh-whoa!! Linkle, my feathers are puffing straight up!! *blushes*",
+        "naked_fade_1": "Oh!! Linkle...!",
+        "naked_fade_2": "...♥ ...So dizzy...",
+        "naked_after": "*ruffles her feathers, grinning* Whew!! That was even wilder than a dive off Hebra Peak!"
       },
       "home_lines": [
         "Morning, Linkle! Hateno's morning updrafts are awesome—and the view from this giant outdoor banquet table is even better!",
@@ -960,7 +1058,14 @@
         "swoon": "Goodness gracious, Linkle!! That Salmon Meunière looks heavenly!! Kass never ONCE cooked for me—all he ever brought home were riddles in rhyme!",
         "need_gem": "Bring me Hyrule's rarest, most dazzling crystal gem, Linkle, and I swear I'm leaving this empty nest behind forever!",
         "offer_gem": "A dazzling crystal gem?! Oh Linkle, are you truly giving this to me right here?!",
-        "confess": "Oh, Linkle, it's dazzling! You make me feel happier than I've felt in years—"
+        "confess": "Oh, Linkle, it's dazzling! You make me feel happier than I've felt in years—",
+        "menu_greet": "Linkle! You made it to the Flight Range Overlook! Finally we're alone above the clouds... What should we do?!",
+        "snack_need_first": "A gift already? Tempt me with a delicious meal first, Linkle—Kass never cooked for me once!",
+        "view_line": "Just the two of us above the clouds, far from Rito Village... I haven't felt this free in years!",
+        "naked_react": "G-goodness, Linkle!! Right here on the Flight Range?! *blushes furiously*",
+        "naked_fade_1": "Ohhh... Linkle...!!",
+        "naked_fade_2": "...♥ ...Kass who?!...",
+        "naked_after": "*giggles, feathers completely ruffled* Oh my... I definitely don't miss that accordion anymore, Linkle!!"
       },
       "kass_divorce": {
         "kass_1": "*DRAMATIC ACCORDION CHORD!* ...Ahem. Amali? Linkle?! What a... most unexpected duet upon the Flight Range!",

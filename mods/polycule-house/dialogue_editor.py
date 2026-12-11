@@ -490,16 +490,29 @@ function renderEditor() {
     </div>
 
     <div class="section">
-      <h2>Stages B–D — On the Date at ${esc(p.spot_name)}</h2>
-      ${textAreaField('Date Greeting (when Linkle does NOT have ' + p.dish_name + ' yet)', p.date_lines.greet, `${ref}.date_lines.greet=this.value; markDirty()`)}
-      ${textAreaField('Hold-It Prompt (when dish is in pouch, telling Linkle to hold out the 3D model)', p.date_lines.hold_it, `${ref}.date_lines.hold_it=this.value; markDirty()`)}
-      ${textAreaField('3D Dish Swoon (after Linkle holds out ' + p.dish_name + '!)', p.date_lines.swoon, `${ref}.date_lines.swoon=this.value; markDirty()`)}
-      ${textAreaField('Need Gemstone Hint (when Linkle does not have ' + p.gem_name + ' yet)', p.date_lines.need_gem, `${ref}.date_lines.need_gem=this.value; markDirty()`)}
+      <h2>Stages B–D — Interactive Date Menu at ${esc(p.spot_name)}</h2>
+      ${textAreaField('Date Menu Greeting (when Linkle is clothed -> A: A snack! / B: A gift! / C: Enjoy the view.)', p.date_lines.menu_greet || '', `${ref}.date_lines.menu_greet=this.value; markDirty()`)}
+      ${textAreaField('Option A (Snack) — Craving Hint when Linkle does NOT have ' + p.dish_name + ' yet', p.date_lines.greet, `${ref}.date_lines.greet=this.value; markDirty()`)}
+      ${textAreaField('Option A (Snack) — Hold-It Prompt (dish in pouch -> tell Linkle to hold out 3D model)', p.date_lines.hold_it, `${ref}.date_lines.hold_it=this.value; markDirty()`)}
+      ${textAreaField('Option A (Snack) — 3D Dish Swoon (after Linkle holds out ' + p.dish_name + '!)', p.date_lines.swoon, `${ref}.date_lines.swoon=this.value; markDirty()`)}
+      ${textAreaField('Option B (Gift) — If Linkle picks Gift before sharing a snack', p.date_lines.snack_need_first || '', `${ref}.date_lines.snack_need_first=this.value; markDirty()`)}
+      ${textAreaField('Option B (Gift) — Need Gemstone Hint (when Linkle does not have ' + p.gem_name + ' yet)', p.date_lines.need_gem, `${ref}.date_lines.need_gem=this.value; markDirty()`)}
       <div class="grid2">
-        ${textAreaField('Offer Gemstone Prompt', p.date_lines.offer_gem, `${ref}.date_lines.offer_gem=this.value; markDirty()`)}
+        ${textAreaField('Option B (Gift) — Offer Gemstone Prompt', p.date_lines.offer_gem, `${ref}.date_lines.offer_gem=this.value; markDirty()`)}
         ${pillField('Gift Gemstone Button', p.gift_btn, `${ref}.gift_btn=this.value; markDirty()`, 'good')}
       </div>
-      ${textAreaField('Confession &amp; Move-In Line', p.date_lines.confess, `${ref}.date_lines.confess=this.value; markDirty()`)}
+      ${textAreaField('Option B (Gift) — Confession &amp; Move-In Line', p.date_lines.confess, `${ref}.date_lines.confess=this.value; markDirty()`)}
+      ${textAreaField('Option "Enjoy the view." Line', p.date_lines.view_line || '', `${ref}.date_lines.view_line=this.value; markDirty()`)}
+    </div>
+
+    <div class="section">
+      <h2>Special — Stripped Outfit Blush &amp; Fade-to-Black Voice Scene</h2>
+      ${textAreaField('Reaction when Linkle strips to base outfit (unlocks "Come closer...")', p.date_lines.naked_react || '', `${ref}.date_lines.naked_react=this.value; markDirty()`)}
+      <div class="grid2">
+        ${textAreaField('Fade-to-Black Voice Line 1 (plays character gasp clip in the dark)', p.date_lines.naked_fade_1 || '', `${ref}.date_lines.naked_fade_1=this.value; markDirty()`)}
+        ${textAreaField('Fade-to-Black Voice Line 2 (plays character giggle/sigh clip in the dark)', p.date_lines.naked_fade_2 || '', `${ref}.date_lines.naked_fade_2=this.value; markDirty()`)}
+      </div>
+      ${textAreaField('Blushing Aftermath Line (when screen fades back in)', p.date_lines.naked_after || '', `${ref}.date_lines.naked_after=this.value; markDirty()`)}
     </div>
 
     ${kassHtml}
