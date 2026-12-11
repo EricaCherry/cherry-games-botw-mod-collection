@@ -62,13 +62,23 @@ VALID_QUEST_LOC = {
 # Exact natural vanilla choice SwitchEvents to expand on each choice-having NPC
 # (excludes Paya's Diary, Purah's Snap/Rune confirmation dialogs, etc.)
 NATURAL_CHOICE_TARGETS = {
-    'Npc_AncientDoctor': ['Event305', 'Event325', 'Event329', 'Event331', 'Event333', 'Event337', 'Event341', 'Event343'],
+    'Npc_AncientDoctor': ['Event305', 'Event325', 'Event329', 'Event331', 'Event333', 'Event335', 'Event337', 'Event341', 'Event343', 'Event462', 'Event483'],
     'Npc_Kakariko002':   ['Event57', 'Event65', 'Event98', 'Event109', 'Event212', 'Event216'],
     'Npc_Road_011':      ['Event94', 'Event114'],
     'Npc_Goron018':      ['Event34', 'Event96', 'Event144', 'Event166', 'Event184'],
     'Npc_Zora037':       ['Event54'],
     'Npc_HighMountain012': ['Event5', 'Event59', 'Event61', 'Event74'],
     'Npc_HighMountain036': ['Event23', 'Event48'],
+}
+
+# Companion quest .sbeventpack files that bundle their own embedded copy of an NPC's .bfevfl!
+# Patching ONLY <Npc>.sbeventpack is ignored whenever BotW dispatches via one of these quest packs!
+COMPANION_EVENTPACKS = {
+    'Npc_AncientDoctor':   ['Hateno_SheikPad_PowerUp', 'CarryingBlueFireEXMini'],
+    'Npc_Goron018':        ['GoronMini_ImportGem'],
+    'Npc_HighMountain012': ['RitoSongMystery'],
+    'Npc_Kakariko002':     ['Find_Impa'],
+    'Npc_Kakariko016':     ['Kakariko_Ch_004', 'StolenBook'],
 }
 
 
@@ -283,7 +293,8 @@ SPECIES_VOICE_TAGS = {
 
 def rewrite_choice_tag_in_raw(raw_entry: bytes, transform_fn):
     """
-    Finds the Choice2/3/4 control tag (group=1, type in 4,5,6) inside raw MSBT UTF-16LE bytes,
+    Finds the Choice2/3/4 (group=1, type in 4,5,6) or simple ChoiceExclude (group=1, type=8, dlen=18)
+    control tag inside raw MSBT UTF-16LE bytes,
     calls transform_fn(choice_ids, sel_idx, cancel_idx) -> (new_ids, new_sel, new_cancel),
     and returns (new_raw_entry, old_choice_ids) or (None, None) if no choice tag present.
     """
@@ -305,6 +316,25 @@ def rewrite_choice_tag_in_raw(raw_entry: bytes, transform_fn):
                 new_payload = struct.pack(f'<{new_n}HBB', *new_ids, new_sel, new_cancel)
                 new_tag = struct.pack('<HHHH', 0x000E, 1, new_type, len(new_payload)) + new_payload
                 return raw_entry[:k] + new_tag + raw_entry[tag_end:], old_ids
+            elif g == 1 and t == 8 and dlen == 18 and tag_end <= len(raw_entry):
+                # ChoiceExclude with 4 entries of (u16 msg_id, u16 0) + (u8 sel, u8 cancel)
+                pay = raw_entry[k + 8:tag_end]
+                old_ids = []
+                ok_simple = True
+                for i in range(4):
+                    mid, flen = struct.unpack_from('<HH', pay, i * 4)
+                    if flen != 0:
+                        ok_simple = False
+                        break
+                    old_ids.append(mid)
+                if ok_simple:
+                    sel_idx, cancel_idx = struct.unpack_from('<BB', pay, 16)
+                    new_ids, new_sel, new_cancel = transform_fn(old_ids, sel_idx, cancel_idx)
+                    new_n = len(new_ids)
+                    new_type = {2: 4, 3: 5, 4: 6}[new_n]
+                    new_payload = struct.pack(f'<{new_n}HBB', *new_ids, new_sel, new_cancel)
+                    new_tag = struct.pack('<HHHH', 0x000E, 1, new_type, len(new_payload)) + new_payload
+                    return raw_entry[:k] + new_tag + raw_entry[tag_end:], old_ids
             k = tag_end
         elif u == 0x000F:
             k += 6
@@ -532,7 +562,7 @@ def base_msbt_preserving_linkle(lbl: str, van_entries: dict, linkle_entries: dic
         if u == 0: break
         if u == 0x000E and k + 8 <= len(van_raw):
             g, t, dlen = struct.unpack_from('<HHH', van_raw, k + 2)
-            if g == 1 and t in (4, 5, 6):
+            if g == 1 and t in (4, 5, 6, 8):
                 van_tag = van_raw[k:k + 8 + dlen]
                 break
             k += 8 + dlen
@@ -547,7 +577,7 @@ def base_msbt_preserving_linkle(lbl: str, van_entries: dict, linkle_entries: dic
         if u == 0: break
         if u == 0x000E and k + 8 <= len(lnk_raw):
             g, t, dlen = struct.unpack_from('<HHH', lnk_raw, k + 2)
-            if g == 1 and t in (4, 5, 6):
+            if g == 1 and t in (4, 5, 6, 8):
                 return lnk_raw[:k] + van_tag + lnk_raw[k + 8 + dlen:]
             k += 8 + dlen
         elif u == 0x000F: k += 6
@@ -558,18 +588,23 @@ def base_msbt_preserving_linkle(lbl: str, van_entries: dict, linkle_entries: dic
 def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
                            van_entries: dict, linkle_entries: dict,
                            target_sw_names, new_btn_text: str, new_branch_ev: Event,
-                           submenu_prompt: str = "What else is on your mind?"):
+                           submenu_prompt: str = "What else is on your mind?",
+                           more_btn_text: str = "More topics...",
+                           msg_file_override: str = None):
     """
     Expands existing vanilla GeneralChoice2/3/4 menus IN-PLACE without touching the NPC's
     original greeting:
       - GeneralChoice2 -> GeneralChoice3 (inserts new_btn_text before the last option)
       - GeneralChoice3 -> GeneralChoice4 (inserts new_btn_text before the last option)
-      - GeneralChoice4 -> turns slot 2 into 'More topics...' -> 3-choice submenu with
-        [Original slot 2, new_btn_text, 'Never mind.'] so ZERO vanilla options are lost!
+      - GeneralChoice4 with empty/excluded slot 0 (ChoiceExclude 0xFFFF, e.g. Purah Event462/483) ->
+        inserts new_btn_text DIRECTLY into slot 0 at top level!
+      - GeneralChoice4 with all 4 slots used -> turns slot 2 into more_btn_text -> 3-choice submenu with
+        [new_btn_text, Original slot 2, 'Never mind.'] so ZERO vanilla options are lost and new option is first!
     Preserves Linkle_Dialogue_Fix_EN text on every modified MSBT label.
     """
     ev_by_name = {e.name: e for e in flow.flowchart.events}
     sys_actor = fb.ensure_actor('EventSystemActor')
+    msg_ns = msg_file_override or f'EventFlowMsg/{npc}'
     new_btn_id = fb.alloc_single_choice(new_btn_text)
     more_btn_id = None
     nevermind_id = None
@@ -643,11 +678,33 @@ def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
                     patched_labels.add(lbl)
             expanded_count += 1
 
+        elif qname == 'GeneralChoice4' and 0 not in sw.data.cases:
+            # Slot 0 is excluded (0xFFFF in ChoiceExclude tag)! Fill slot 0 DIRECTLY at top level!
+            patched_any = False
+            for _, lbl in feeders:
+                if lbl in patched_labels:
+                    patched_any = True
+                    continue
+                base_raw = base_msbt_preserving_linkle(lbl, van_entries, linkle_entries)
+                if not base_raw:
+                    continue
+                upd, old_ids = rewrite_choice_tag_in_raw(
+                    base_raw,
+                    lambda ids, sel, canc: ([new_btn_id, ids[1], ids[2], ids[3]], 0, canc)
+                )
+                if upd is not None and old_ids and len(old_ids) == 4 and old_ids[0] == 0xFFFF:
+                    fb.msbt[lbl] = upd
+                    patched_labels.add(lbl)
+                    patched_any = True
+            if patched_any:
+                sw.data.cases[0] = make_index(new_branch_ev)
+                expanded_count += 1
+
         elif qname == 'GeneralChoice4':
-            # Already at BotW's 4-button max: replace slot 2 with "More topics..." -> 3-choice submenu
-            # [0=orig slot 2, 1=NEW, 2="Never mind." -> orig slot 3]
+            # Already at BotW's 4-button max: replace slot 2 with more_btn_text -> 3-choice submenu
+            # [0=NEW, 1=orig slot 2, 2="Never mind." -> orig slot 3]
             if more_btn_id is None:
-                more_btn_id = fb.alloc_single_choice("More topics...")
+                more_btn_id = fb.alloc_single_choice(more_btn_text)
                 nevermind_id = fb.alloc_single_choice("Never mind.")
             orig2 = sw.data.cases.get(2).v if 2 in sw.data.cases else None
             orig3 = sw.data.cases.get(3).v if 3 in sw.data.cases else None
@@ -675,12 +732,12 @@ def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
 
             sub_sw = fb.add_switch(
                 'EventSystemActor', 'GeneralChoice3',
-                {0: orig2, 1: new_branch_ev, 2: orig3},
+                {0: new_branch_ev, 1: orig2, 2: orig3},
                 hint=f'more_{sw_name}'
             )
             sub_lbl = fb._new_msg_lbl(f'more_{sw_name}')
             fb.msbt[sub_lbl] = encode_msbt_with_choice(
-                wrap_botw_text(submenu_prompt), [orig2_cid, new_btn_id, nevermind_id], cancel_idx=2
+                wrap_botw_text(submenu_prompt), [new_btn_id, orig2_cid, nevermind_id], cancel_idx=2
             )
             sub_talk = fb.add_action(
                 npc, 'Demo_Talk',
@@ -689,7 +746,7 @@ def expand_vanilla_choices(flow: EventFlow, fb: FlowBuilder, npc: str,
                     'IsCloseMessageDialog': False,
                     'IsBecomingSpeaker': True,
                     'IsOverWriteLabelActorName': False,
-                    'MessageId': f'EventFlowMsg/{npc}:{sub_lbl}',
+                    'MessageId': f'{msg_ns}:{sub_lbl}',
                 },
                 nxt=sub_sw, hint=f'moret_{sw_name}'
             )
@@ -842,12 +899,60 @@ def build_purah(msg_files: dict, linkle_map: dict):
         NATURAL_CHOICE_TARGETS[npc],
         PURAH_DIALOGUE['Poly_Purah_Btn'],
         menu1_ev,
-        submenu_prompt="Snap! What else did you want to ask me, Linkle?"
+        submenu_prompt="Snap! What else did you want to ask me, Linkle?",
+        more_btn_text="Dating & more...",
     )
+
+    # Export a clean EntryPoint so CarryingBlueFireEXMini can also jump directly into Purah's dating advice!
+    ep_dating = EntryPoint('PolyPurahDating')
+    ep_dating.main_event = make_index(menu1_ev)
+    flow.flowchart.entry_points.append(ep_dating)
 
     dst_ev = os.path.join(BASE_STAGE, 'Event', f'{npc}.sbeventpack')
     rewrite_sbeventpack(src_ev, npc, flow, dst_ev)
     msg_files[msbt_key] = msbt_add_entries(msg_files[msbt_key], msbt_add)
+
+    # Propagate patched Npc_AncientDoctor.bfevfl into Hateno_SheikPad_PowerUp & CarryingBlueFireEXMini
+    # (BotW loads Purah's Talk through those quest packs until every rune upgrade is finished!)
+    for comp in COMPANION_EVENTPACKS.get(npc, []):
+        comp_src = os.path.join(VAN_ROMFS, 'Event', f'{comp}.sbeventpack')
+        comp_dst = os.path.join(BASE_STAGE, 'Event', f'{comp}.sbeventpack')
+        if comp == 'CarryingBlueFireEXMini':
+            # Also hook Carry (Event57) & Camera (Event439) choices inside CarryingBlueFireEXMini.bfevfl!
+            csarc = oead.Sarc(oead.yaz0.decompress(open(comp_src, 'rb').read()))
+            cflow = EventFlow()
+            cflow.read(bytes(csarc.get_file(f'EventFlow/{comp}.bfevfl').data))
+            cmsbt_key = f'EventFlowMsg/{comp}.msbt'
+            _, _, _, cvan_list = parse_msbt(msg_files[cmsbt_key])
+            cvan_entries = dict(cvan_list)
+            clinkle_entries = linkle_map.get(cmsbt_key, {})
+            cmsbt_add = {}
+            cfb = FlowBuilder(cflow, f'EventFlowMsg/{comp}', cmsbt_add, prefix='PolyPurahBF')
+            sub_dating = cfb.add_subflow(npc, 'PolyPurahDating', nxt=None, hint='dating')
+            c_exp = expand_vanilla_choices(
+                cflow, cfb, npc, cvan_entries, clinkle_entries,
+                ['Event57', 'Event439'],
+                PURAH_DIALOGUE['Poly_Purah_Btn'],
+                sub_dating,
+                submenu_prompt="Snap! What else did you want to ask me, Linkle?",
+                more_btn_text="Dating & more...",
+                msg_file_override=f'EventFlowMsg/{comp}',
+            )
+            cw = oead.SarcWriter.from_sarc(csarc)
+            cbuf = io.BytesIO()
+            cflow.write(cbuf)
+            cw.files[f'EventFlow/{comp}.bfevfl'] = cbuf.getvalue()
+            pbuf = io.BytesIO()
+            flow.write(pbuf)
+            cw.files[f'EventFlow/{npc}.bfevfl'] = pbuf.getvalue()
+            os.makedirs(os.path.dirname(comp_dst), exist_ok=True)
+            _, cout_sarc = cw.write()
+            open(comp_dst, 'wb').write(oead.yaz0.compress(cout_sarc))
+            msg_files[cmsbt_key] = msbt_add_entries(msg_files[cmsbt_key], cmsbt_add)
+            print(f'  [Purah] Patched {comp}.sbeventpack (embedded {npc}.bfevfl + {c_exp} early-quest menus)')
+        else:
+            rewrite_sbeventpack(comp_src, npc, flow, comp_dst)
+            print(f'  [Purah] Propagated patched {npc}.bfevfl into {comp}.sbeventpack')
     print(f'  [Purah] Expanded {n_exp} natural choice menus in {npc}.sbeventpack (+{len(msbt_add)} MSBT)')
 
 
@@ -906,7 +1011,7 @@ def build_vanilla_partner_hook(p: dict, msg_files: dict, linkle_map: dict):
 
     remind_ev, _ = fb.add_talk_pages(npc, intro['remind'], nxt=None, close_last=True, hint='rem')
     already_home_ev, _ = fb.add_talk_pages(
-        npc, f"See you back at our polycule house in Hateno Village, Linkle!",
+        npc, f"See you back at our house in Hateno Village, Linkle!",
         nxt=None, close_last=True, hint='ahom'
     )
 
@@ -961,6 +1066,10 @@ def build_vanilla_partner_hook(p: dict, msg_files: dict, linkle_map: dict):
 
     dst_ev = os.path.join(BASE_STAGE, 'Event', f'{npc}.sbeventpack')
     rewrite_sbeventpack(src_ev, npc, flow, dst_ev)
+    for comp in COMPANION_EVENTPACKS.get(npc, []):
+        comp_src = os.path.join(VAN_ROMFS, 'Event', f'{comp}.sbeventpack')
+        comp_dst = os.path.join(BASE_STAGE, 'Event', f'{comp}.sbeventpack')
+        rewrite_sbeventpack(comp_src, npc, flow, comp_dst)
     msg_files[msbt_key] = msbt_add_entries(msg_files[msbt_key], msbt_add)
 
 
@@ -1058,16 +1167,40 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
     fb.ensure_actor('EventSystemActor')
     fb.ensure_actor('Fader')
 
-    # Polycule House mode (Poly_<Key>_Home == True)
+    # House mode (Poly_<Key>_Home == True):
+    #   - If ANY other partner also lives at Linkle's house (2+ girls) -> Polycule House lines (home_lines)
+    #   - If NO other partner lives at Linkle's house yet (ONLY 1 girl!) -> Solo "just the two of us" lines (solo_home_lines)
     m_txt, a_txt, e_txt = p['home_lines']
     m_ev, _ = fb.add_talk_pages(actor_name, m_txt, nxt=None, close_last=True, hint='hm')
     a_ev, _ = fb.add_talk_pages(actor_name, a_txt, nxt=None, close_last=True, hint='ha')
     e_ev, _ = fb.add_talk_pages(actor_name, e_txt, nxt=None, close_last=True, hint='he')
-    home_time_sw = fb.add_switch(
+    poly_home_time_sw = fb.add_switch(
         'EventSystemActor', 'CheckTimeType',
         {0: m_ev, 1: m_ev, 2: a_ev, 3: a_ev, 4: a_ev, 5: e_ev, 6: e_ev, 7: e_ev},
         hint='htime'
     )
+
+    sm_txt, sa_txt, se_txt = p.get('solo_home_lines') or p['home_lines']
+    sm_ev, _ = fb.add_talk_pages(actor_name, sm_txt, nxt=None, close_last=True, hint='shm')
+    sa_ev, _ = fb.add_talk_pages(actor_name, sa_txt, nxt=None, close_last=True, hint='sha')
+    se_ev, _ = fb.add_talk_pages(actor_name, se_txt, nxt=None, close_last=True, hint='she')
+    solo_home_time_sw = fb.add_switch(
+        'EventSystemActor', 'CheckTimeType',
+        {0: sm_ev, 1: sm_ev, 2: sa_ev, 3: sa_ev, 4: sa_ev, 5: se_ev, 6: se_ev, 7: se_ev},
+        hint='shtime'
+    )
+
+    # Chain CheckFlag over the other 14 partners: first True -> polycule lines; all False -> solo lines!
+    home_entry = solo_home_time_sw
+    for other_p in reversed(PARTNERS):
+        if other_p['key'] == key:
+            continue
+        home_entry = fb.add_check_flag(
+            f"Poly_{other_p['key']}_Home",
+            on_true=poly_home_time_sw,
+            on_false=home_entry,
+            hint=f"oth_{other_p['key'][:4]}"
+        )
 
     # Date mode (Poly_<Key>_Home == False)
     dl = p['date_lines']
@@ -1198,7 +1331,7 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
         {'PlayerState': 0},
         hint='chknk'
     )
-    chk_home = fb.add_check_flag(flag_home, on_true=home_time_sw, on_false=chk_naked, hint='chom')
+    chk_home = fb.add_check_flag(flag_home, on_true=home_entry, on_false=chk_naked, hint='chom')
 
     init_ev = fb.add_subflow(
         'InitTalk', 'InitTalk',

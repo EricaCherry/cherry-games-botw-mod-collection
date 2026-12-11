@@ -518,10 +518,17 @@ function renderEditor() {
     ${kassHtml}
 
     <div class="section">
-      <h2>Stage E — Living in Linkle's Polycule House (Hateno Village)</h2>
-      ${textAreaField('Morning Line', p.home_lines[0], `${ref}.home_lines[0]=this.value; markDirty()`)}
-      ${textAreaField('Afternoon Line', p.home_lines[1], `${ref}.home_lines[1]=this.value; markDirty()`)}
-      ${textAreaField('Evening / Night Line', p.home_lines[2], `${ref}.home_lines[2]=this.value; markDirty()`)}
+      <h2>Stage E1 — Living Together Solo (When Only ${esc(p.name)} Lives at Linkle's House)</h2>
+      ${textAreaField('Solo Morning Line', (p.solo_home_lines||['','',''])[0], `${ref}.solo_home_lines=${ref}.solo_home_lines||['','','']; ${ref}.solo_home_lines[0]=this.value; markDirty()`)}
+      ${textAreaField('Solo Afternoon Line', (p.solo_home_lines||['','',''])[1], `${ref}.solo_home_lines=${ref}.solo_home_lines||['','','']; ${ref}.solo_home_lines[1]=this.value; markDirty()`)}
+      ${textAreaField('Solo Evening / Night Line', (p.solo_home_lines||['','',''])[2], `${ref}.solo_home_lines=${ref}.solo_home_lines||['','','']; ${ref}.solo_home_lines[2]=this.value; markDirty()`)}
+    </div>
+
+    <div class="section">
+      <h2>Stage E2 — Living in Linkle's Polycule House (When 2+ Girls Live There)</h2>
+      ${textAreaField('Polycule Morning Line', p.home_lines[0], `${ref}.home_lines[0]=this.value; markDirty()`)}
+      ${textAreaField('Polycule Afternoon Line', p.home_lines[1], `${ref}.home_lines[1]=this.value; markDirty()`)}
+      ${textAreaField('Polycule Evening / Night Line', p.home_lines[2], `${ref}.home_lines[2]=this.value; markDirty()`)}
     </div>
   `;
 }

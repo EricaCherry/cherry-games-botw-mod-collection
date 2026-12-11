@@ -96,7 +96,12 @@
       "gift_btn": "Gift Ruby!",
       "quest_desc": "Kyra agreed to meet you at Lover's Pond on Tuft Mountain!\n\nFigure out a heartfelt romantic dish to cook and show her in 3D, plus a fiery gem to win her heart. Ask Purah at Hateno Lab if you need dating advice!",
       "quest_step1": "Kyra loved the dish you showed her at Lover's Pond!\n\nTalk to her and gift her a blazing crimson gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Kyra accepted your Ruby and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Kyra accepted your Ruby and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Sav'otta, Linkle! Isn't it nice here, just the two of us together? I'm already picturing a Gerudo feast on this big table!",
+        "Sav'aaq, love! Having this cozy Hateno house all to ourselves feels unreal—set out a dish whenever you want a tasting critic!",
+        "Sav'saaba, Linkle. Traveling alone was fine, sure... but coming home to just you and me? Best decision of my life."
+      ]
     },
     {
       "key": "Karsh",
@@ -166,7 +171,12 @@
       "gift_btn": "Gift Ruby!",
       "quest_desc": "Karsh challenged you to meet her at the spiral tip of Rist Peninsula in Akkala!\n\nCook something bold and spicy to hold out in 3D, and bring a fiery gem. Purah at Hateno Lab can share Gerudo dating tips!",
       "quest_step1": "Karsh loved the spicy dish you showed her on Rist Peninsula!\n\nGift her a fiery crimson gemstone to invite her to your house in Hateno Village.",
-      "quest_finish": "Karsh accepted your Ruby and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Karsh accepted your Ruby and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Sav'otta, Linkle! Isn't it nice here, just the two of us? Stretching out on our lawn beats any roadside campfire!",
+        "Sav'aaq, warrior! Just you, me, and this massive outdoor table—feels like we own half of Hateno Village!",
+        "Sav'saaba, love! Toss some Pepper Steak on the table tonight and let's have the whole starry sky to ourselves!"
+      ]
     },
     {
       "key": "Laroba",
@@ -236,7 +246,12 @@
       "gift_btn": "Gift Diamond!",
       "quest_desc": "Laroba invited you to meet atop Skull Lake's towering right-eye pillar in Deep Akkala!\n\nBring a delicate golden-sweet dessert to show her in 3D and Hyrule's rarest gem. Purah at Hateno Lab can offer clues!",
       "quest_step1": "Laroba adored the sweet treat you showed her atop Skull Lake!\n\nGift her Hyrule's rarest, brightest gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Laroba accepted your Diamond and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Laroba accepted your Diamond and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Sav'otta, darling! Isn't it nice here, just the two of us together? Breakfast out in the Hateno breeze is pure heaven!",
+        "Sav'aaq, Linkle! Having a quiet home all to ourselves beats wandering Akkala alone—thank you for bringing me here.",
+        "Sav'saaba, love! Just you, me, and the evening stars... Whenever you want to share a Honey Crepe, I'm all yours!"
+      ]
     },
     {
       "key": "Calisa",
@@ -306,7 +321,12 @@
       "gift_btn": "Gift Topaz!",
       "quest_desc": "Calisa wants to share the sunset with you atop Spectacle Rock Peak in the Gerudo Highlands!\n\nCook a sweet glazed fruit treat to show her in 3D and bring a golden gem. Ask Purah at Hateno Lab for Gerudo tips!",
       "quest_step1": "Calisa loved the glazed fruit you showed her on Spectacle Rock!\n\nGift her a bright golden gemstone to invite her to Hateno Village.",
-      "quest_finish": "Calisa accepted your Topaz and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Calisa accepted your Topaz and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Sav'otta, Linkle! Isn't it nice here, just the two of us? Hateno's soft grass is a dream compared to desert sand!",
+        "Sav'aaq, gorgeous! A whole front lawn and a giant table all to ourselves—we're living like Gerudo royalty!",
+        "Sav'saaba, my love. Come unwind out here with me whenever you're back from saving Hyrule—just us two!"
+      ]
     },
     {
       "key": "Lonni",
@@ -376,7 +396,12 @@
       "gift_btn": "Gift Emerald!",
       "quest_desc": "Lonni invited you to a secluded island picnic on Tenoko Island in the Necluda Sea!\n\nBake a sweet berry pastry to show her in 3D and bring a lush green or pearly stone. Ask Purah at Hateno Lab for tips!",
       "quest_step1": "Lonni adored the berry pastry you showed her on Tenoko Island!\n\nGift her a shimmering green or pearly stone to invite her home to Hateno Village.",
-      "quest_finish": "Lonni accepted your Emerald and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Lonni accepted your Emerald and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Good morning, Linkle! Isn't it nice here, just the two of us together? The Hateno flowers look even prettier from our yard!",
+        "Hi sweetheart! Having this sunny outdoor table all to ourselves feels like a private picnic just for you and me!",
+        "Evening, Linkle! Having a cozy little home with just the two of us after years on the road feels like a fairytale."
+      ]
     },
     {
       "key": "Letty",
@@ -446,7 +471,12 @@
       "gift_btn": "Gift Luminous Stone!",
       "quest_desc": "Letty wants to meet you at hidden Riola Spring above Floria Falls in Faron!\n\nCook a sweet crispy Faron fruit treat to show her in 3D and bring a glowing stone. Purah at Hateno Lab has dating advice!",
       "quest_step1": "Letty loved the crispy treat you showed her at Riola Spring!\n\nGift her a softly glowing stone to invite her home to Hateno Village.",
-      "quest_finish": "Letty accepted your Luminous Stone and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Letty accepted your Luminous Stone and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Morning, Linkle! Zero Faron thunderstorms and a whole cozy house all to ourselves—isn't it nice here, just us together?",
+        "Hey love! Just you and me out in the Hateno sunshine—drop a plate of Fried Bananas on this table anytime!",
+        "Good evening, Linkle! The lantern light feels so peaceful when it's just the two of us at home."
+      ]
     },
     {
       "key": "Paya",
@@ -516,7 +546,12 @@
       "gift_btn": "Gift Luminous Stone!",
       "quest_desc": "Paya hopes to meet you beneath the sacred cherry blossom tree atop Satori Mountain!\n\nBake a comforting sweet from Kakariko's harvest to hold out in 3D, and bring a softly glowing keepsake. Ask Purah at Hateno Lab for Sheikah dating tips!",
       "quest_step1": "Paya swooned over the Kakariko treat you showed her beneath Satori's cherry blossoms!\n\nGift her a softly glowing stone to invite her home to Hateno Village.",
-      "quest_finish": "Paya accepted your Luminous Stone and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Paya accepted your Luminous Stone and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Good morning, Linkle! Isn't it nice here, just the two of us together? I dusted your big indoor table before sunrise!",
+        "Welcome home, love! *blushes softly* Having this whole quiet house all to ourselves makes my heart flutter every day!",
+        "Good evening, Linkle... Being here alone together in Hateno fills my heart with so much peace. Please rest well tonight!"
+      ]
     },
     {
       "key": "Lasli",
@@ -586,7 +621,12 @@
       "gift_btn": "Gift Sapphire!",
       "quest_desc": "Lasli invited you to watch the valley from Dueling Peaks North Summit!\n\nBake a warm Kakariko harvest pie to show her in 3D and bring a cool blue stone. Ask Purah at Hateno Lab for Sheikah tips!",
       "quest_step1": "Lasli loved the harvest pie you showed her on Dueling Peaks!\n\nGift her a cool twilight-blue gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Lasli accepted your Sapphire and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Lasli accepted your Sapphire and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Good morning, Linkle! Isn't it nice here, just the two of us together? It feels so warm and peaceful inside your house!",
+        "Hi love! Having the whole dining table to ourselves gives me plenty of room to stitch your tunics while you cook!",
+        "Good evening, Linkle! Even with just the two of us, this house glows warmer than a hundred Kakariko fireflies."
+      ]
     },
     {
       "key": "Ramella",
@@ -656,7 +696,12 @@
       "gift_btn": "Gift Diamond!",
       "quest_desc": "Ramella escaped Goron City's heat to meet you at Hebra's Sturnida Secret Hot Spring!\n\nCook a silky custard dessert to show her in 3D and bring Hyrule's rarest gemstone. Ask Purah at Hateno Lab for advice!",
       "quest_step1": "Ramella loved the silky dessert you showed her at Sturnida Secret Hot Spring!\n\nGift her Hyrule's rarest crystal gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Ramella accepted your Diamond and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Ramella accepted your Diamond and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Sav'otta, darling! Isn't it nice here, just the two of us? Leaving Goron City's soot for Hateno with you was my best trade ever!",
+        "Sav'aaq, Linkle! I just appraised our quiet little home for two—verdict? Completely priceless!",
+        "Sav'saaba, love! Just you, me, and a table built for royalty—bring home all the gems and desserts you want!"
+      ]
     },
     {
       "key": "Aliza",
@@ -726,7 +771,12 @@
       "gift_btn": "Gift Emerald!",
       "quest_desc": "Aliza wants a fairytale date atop Washa's Bluff among the giant mushroom trees!\n\nBake a classic orchard pie to show her in 3D and bring a lush green or pearly stone. Purah at Hateno Lab has Hylian tips!",
       "quest_step1": "Aliza swooned over the orchard pie you showed her on Washa's Bluff!\n\nGift her a gleaming green or pearly stone to invite her home to Hateno Village.",
-      "quest_finish": "Aliza accepted your Emerald and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Aliza accepted your Emerald and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Good morning, my heroine! Isn't it nice here, just the two of us together? Living with you in Hateno is like a dream!",
+        "Hi Linkle! Having this cozy indoor table all to ourselves is wonderful—set down an Apple Pie anytime and I'll swoon!",
+        "Good evening, love! I waited so long under that tree... and now I get to come home to just you every single night!"
+      ]
     },
     {
       "key": "Pasha",
@@ -796,7 +846,12 @@
       "gift_btn": "Gift Topaz!",
       "quest_desc": "Pasha ditched Ashai's class to meet you at the Gerudo Great Skeleton Oasis in the far southwest desert!\n\nBake a sweet mixed-fruit cake to show her in 3D and bring a golden gem. Purah at Hateno Lab can share clues!",
       "quest_step1": "Pasha adored the cake you showed her at the Great Skeleton Oasis!\n\nGift her a bright golden gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Pasha accepted your Topaz and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Pasha accepted your Topaz and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Sav'otta, Linkle! Isn't it nice here, just the two of us? Real romance in Hateno beats Ashai's classroom a million times over!",
+        "Sav'aaq, love! Having this cozy house and giant dining table all to ourselves is pure bliss!",
+        "Sav'saaba, sweetheart! Quiet evenings with just you and me in Hateno—we're truly living the dream!"
+      ]
     },
     {
       "key": "Deltan",
@@ -866,7 +921,12 @@
       "gift_btn": "Gift Ruby!",
       "quest_desc": "Deltan wants a lakeside date on Hylia Island in the middle of Lake Hylia!\n\nBake a sweet berry or melon pie to show her in 3D and bring a fiery red gem. Ask Purah at Hateno Lab for Gerudo advice!",
       "quest_step1": "Deltan loved the pie you showed her on Hylia Island!\n\nGift her a blazing crimson gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Deltan accepted your Ruby and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Deltan accepted your Ruby and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Sav'otta, gorgeous! Isn't it nice here, just the two of us together? Way better than waking up with a canteen hangover!",
+        "Sav'aaq, Linkle! I claimed the north end of our big indoor table—drop a Fruit Pie right here whenever you're hungry!",
+        "Sav'saaba, love! A warm hearth, great food, and a cozy house just for the two of us... life doesn't get better than this."
+      ]
     },
     {
       "key": "Dunma",
@@ -936,7 +996,12 @@
       "gift_btn": "Gift Sapphire!",
       "quest_desc": "Dunma invited you to ascend the waterfalls to Lulu Lake above Zora's Domain!\n\nCook a rich creamy taste of the sea to show her in 3D and bring a deep blue stone. Ask Purah at Hateno Lab for Zora tips!",
       "quest_step1": "Dunma adored the coastal soup you showed her at Lulu Lake!\n\nGift her a deep blue gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Dunma accepted your Sapphire and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Dunma accepted your Sapphire and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "A bright morning to you, Linkle! Isn't it nice here, just the two of us together? Hateno's gentle rains feel wonderful!",
+        "Greetings, my love! Having this peaceful lawn all to ourselves feels like our own private corner of Hyrule!",
+        "Peaceful evening, Linkle! Whenever you return from your travels, know I'm right here waiting just for you."
+      ]
     },
     {
       "key": "Bedoli",
@@ -1006,7 +1071,12 @@
       "gift_btn": "Gift Emerald!",
       "quest_desc": "Bedoli wants to share the mountain breeze atop Cuho Mountain Summit south of Rito Village!\n\nCook a sweet honey-glazed orchard fruit to show her in 3D and bring a bright green or pearly stone. Ask Purah for Rito tips!",
       "quest_step1": "Bedoli loved the glazed fruit you showed her on Cuho Mountain!\n\nGift her a bright green or pearly gemstone to invite her home to Hateno Village.",
-      "quest_finish": "Bedoli accepted your Emerald and moved into your Polycule House in Hateno Village!"
+      "quest_finish": "Bedoli accepted your Emerald and moved into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Morning, Linkle! Isn't it nice here, just the two of us? Hateno's morning breeze and this view are unbeatable!",
+        "Hey love! Having this whole yard all to ourselves feels like the coziest little nest for two in all of Hyrule!",
+        "Evening, Linkle! Just you, me, and the open night sky—share a Honeyed Apple with me out here anytime!"
+      ]
     },
     {
       "key": "Amali",
@@ -1085,7 +1155,12 @@
       "gift_btn": "Gift Diamond!",
       "quest_desc": "Amali wants a secret rendezvous at the Flight Range Overlook north of Rito Village!\n\nCook a rich buttered Hebra river-fish dish to show her in 3D and bring Hyrule's rarest gem. Purah at Hateno Lab might have a cheeky warning...",
       "quest_step1": "Amali loved the rich river-fish dish you showed her at the Flight Range Overlook!\n\nGift her Hyrule's most dazzling crystal gemstone—and keep an ear out for accordions!",
-      "quest_finish": "After Kass walked in on your Flight Range date and amicably divorced Amali in dramatic verse, Amali moved straight into your Polycule House in Hateno Village!"
+      "quest_finish": "After Kass walked in on your Flight Range date and amicably divorced Amali in dramatic verse, Amali moved straight into your Polycule House in Hateno Village!",
+      "solo_home_lines": [
+        "Good morning, Linkle! Isn't it nice here, just the two of us together? Not a single 5 AM accordion practice in sight!",
+        "Hi love! Having a quiet, cozy home all to ourselves after Kass's dramatic Flight Range exit feels like pure paradise!",
+        "Good evening, sweetheart! Just you and me under the Hateno stars... Thank you for giving me a true home at last!"
+      ]
     }
   ]
 }
