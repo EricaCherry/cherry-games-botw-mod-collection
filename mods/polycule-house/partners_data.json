@@ -11,11 +11,11 @@
     "Poly_Purah_Sp_Rito": "Rito women",
     "Poly_Purah_Sp_Back": "First list",
     "Poly_Purah_Sp_Done": "Thanks, Purah!",
-    "Poly_Purah_Tip_Gerudo": "Ah, Gerudo women! Listen close, Linkle—never mumble or play shy with a Gerudo! Match their confidence, praise their strength and fire, and invite them boldly. They adore rich sweet or spicy dishes—like Creamy Heart Soup, Pepper Steak, Fruitcake, or Honey Crepes—and bold gems like Rubies, Topaz, or Diamonds!",
-    "Poly_Purah_Tip_Sheikah": "Sheikah women? Oh, I know my own people! Never rush a Sheikah heart—be gentle, respectful, and a little poetic. Comforting Kakariko classics like Carrot Cake and Pumpkin Pie will melt them on the spot, especially paired with a glowing Luminous Stone or cool Sapphire!",
-    "Poly_Purah_Tip_Hylian": "Hylian women are warm-hearted dreamers who crave adventure and genuine affection! Skip the stiff formalities—be sincere, playful, and promise them a cozy home. Sweet treats like Apple Pie, Wildberry Crepe, or Fried Bananas work wonders, along with Emeralds, Opals, or Luminous Stones!",
-    "Poly_Purah_Tip_Zora": "Zora live for centuries, Linkle, so they value honor, grace, and devotion that lasts! Speak from the heart with elegance and promise to stand beside them through every tide. Serve up Creamy Seafood Soup and present a shimmering Sapphire—pure romance!",
-    "Poly_Purah_Tip_Rito": "Rito women are proud sky-dancers who love freedom, crisp mountain air, and a partner who can match their spirit! Praise their wings and independence—never cage them! Honeyed Apple or Salmon Meunière paired with an Emerald or Diamond will win them over. ...Oh, and between us? If a certain wandering accordion bard's wife catches your eye, maybe keep an ear out for dramatic music! Check it!",
+    "Poly_Purah_Tip_Gerudo": "Ah, Gerudo women! Never mumble or play shy with a Gerudo! Match their confidence, praise their fire, and be bold! They adore rich, indulgent dishes—bold meats, decadent sweets, or heartfelt soups—and fiery, radiant gems like desert sun, lightning, or pure starlight!",
+    "Poly_Purah_Tip_Sheikah": "Sheikah women? Oh, I know my own people! Never rush a Sheikah heart—be gentle, poetic, and sincere. Comforting baked treats made from Kakariko's own village harvest melt them on the spot, paired with cool twilight stones or a soft nightly glow!",
+    "Poly_Purah_Tip_Hylian": "Hylian women are warm-hearted dreamers who crave adventure and cozy home-cooked affection! Be sincere and playful. Sweet orchard pies, fruity crepes, or warm caramelized treats work wonders, along with lush green, pearly, or glowing stones!",
+    "Poly_Purah_Tip_Zora": "Zora live for centuries, Linkle, so they value honor, grace, and devotion that lasts! Speak from the heart and promise to stand beside them through every tide. A rich, creamy taste of the sea and a stone as deep blue as Zora waters—pure romance!",
+    "Poly_Purah_Tip_Rito": "Rito women are proud sky-dancers who love freedom and crisp mountain air! Praise their wings—never cage them! Sweet orchard glazes or a rich buttered catch from cold mountain rivers pair beautifully with bright green or sparkling crystal gems. ...Oh, and if a certain wandering accordion bard's wife catches your eye, keep an ear out for dramatic music! Check it!",
     "Poly_Purah_Outro": "Remember my golden rule, Linkle: once she meets you at her romantic spot, pull your 3D dish out in your hands so she can really see your cooking! Then seal the deal with her favorite gemstone and invite her home to Hateno Village! Snap!"
   },
   "kass_walkin_spot": {
@@ -69,15 +69,15 @@
         "c3_good": "Meet at Lover's Pond!",
         "c3_bad": "Too far to climb.",
         "fail3": "Cold feet already? Hah! Come find me again when you're ready for a real climb, cutie.",
-        "accept": "Sav'saaba, it's a date! Climb up to Lover's Pond on Tuft Mountain! Bring me Creamy Heart Soup—hold it out so I can see it—plus a fiery Ruby, and I'm all yours!",
-        "remind": "Don't keep a Gerudo waiting, Linkle! Meet me at Lover's Pond on Tuft Mountain with Creamy Heart Soup (Hearty Radish, Hydromelon, Voltfruit, Fresh Milk) and a Ruby!"
+        "accept": "Sav'saaba, it's a date! Meet me at Lover's Pond on Tuft Mountain! Surprise me with a warm, heartfelt dish—hold it out so I can see it—and a gem as fiery as you are!",
+        "remind": "Don't keep a Gerudo waiting, Linkle! Meet me up at Lover's Pond on Tuft Mountain with a heartfelt homemade dish and a fiery desert gem!"
       },
       "date_lines": {
-        "greet": "Linkle! You actually climbed all the way up to Lover's Pond for me! The water's shaped just like a heart... Did you bring Creamy Heart Soup? Cook Hearty Radish, Hydromelon, Voltfruit, and Fresh Milk!",
-        "hold_it": "Wait—is that Creamy Heart Soup I smell in your pack?! Hold it out in your hands right here so I can feast my eyes on it!",
+        "greet": "Linkle! You climbed all the way up to Lover's Pond for me! The water's shaped just like a heart... Did you cook something warm and romantic to share with me?",
+        "hold_it": "Wait—something in your pack smells heavenly!! Hold it out in your hands right here so I can feast my eyes on it!",
         "swoon": "Oh, Sav'orq... Look at that gorgeous Creamy Heart Soup!! You really cooked that just for me up here by Lover's Pond! My heart is pounding!",
-        "need_gem": "Just one more thing to seal our vow, Linkle... Bring me a blazing Ruby, and I'll pack my bags for Hateno Village!",
-        "offer_gem": "Is that a Ruby gleaming in your pocket? Are you really giving it to me, Linkle?",
+        "need_gem": "Just one more thing to seal our vow, Linkle... Bring me a blazing crimson gem that burns like desert fire, and I'll pack my bags for Hateno!",
+        "offer_gem": "Whoa—is that fiery crimson stone really for me, Linkle?!",
         "confess": "A Ruby as fierce as you are! Vasaaq, Linkle—you've completely won me over! Head back to your house in Hateno Village. I'm moving in to join you and the girls!"
       },
       "home_lines": [
@@ -87,8 +87,8 @@
       ],
       "menu_btn": "Ask Kyra out?",
       "gift_btn": "Gift Ruby!",
-      "quest_desc": "Kyra agreed to meet you at Lover's Pond on Tuft Mountain!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Kyra loved the dish you showed her at Lover's Pond on Tuft Mountain!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Kyra agreed to meet you at Lover's Pond on Tuft Mountain!\n\nFigure out a heartfelt romantic dish to cook and show her in 3D, plus a fiery gem to win her heart. Ask Purah at Hateno Lab if you need dating advice!",
+      "quest_step1": "Kyra loved the dish you showed her at Lover's Pond!\n\nTalk to her and gift her a blazing crimson gemstone to invite her home to Hateno Village.",
       "quest_finish": "Kyra accepted your Ruby and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -132,15 +132,15 @@
         "c3_good": "Rist Peninsula? Yes!",
         "c3_bad": "Way too windy.",
         "fail3": "Afraid of a sea breeze? Come back when you're ready to brave the coast with me!",
-        "accept": "That's the spirit! Meet me at the spiral tip of Rist Peninsula in Akkala! Bring sizzling Pepper Steak—show it to me in 3D—and a fiery Ruby!",
-        "remind": "I'll be waiting at the spiral tip of Rist Peninsula in Akkala! Don't forget Pepper Steak (Raw Meat + Spicy Pepper) and a Ruby!"
+        "accept": "That's the spirit! Meet me at the spiral tip of Rist Peninsula in Akkala! Bring something bold and spicy off the fire—show it to me in 3D—and a gem with real heat!",
+        "remind": "I'll be waiting at the spiral tip of Rist Peninsula! Bring a sizzling, spicy meat dish and a fiery red gem!"
       },
       "date_lines": {
-        "greet": "Linkle! You braved the whole spiral of Rist Peninsula! The sea breeze feels incredible out here. Did you cook me Pepper Steak? Just Raw Meat and a Spicy Pepper!",
-        "hold_it": "Whoa, that spicy aroma—you've got Pepper Steak in your pouch! Hold it out right here so I can see that sear!",
+        "greet": "Linkle! You braved the whole spiral of Rist Peninsula! This sea breeze makes me hungry for something bold, seared, and fiery off the skillet!",
+        "hold_it": "Whoa, that spicy sizzle—you've got something delicious in your pack! Hold it out right here so I can see it!",
         "swoon": "YES!! Look at that Pepper Steak glistening in the ocean air! Strong, bold, and a phenomenal cook? I think I'm falling hard, Linkle!",
-        "need_gem": "Seal the deal with a bright Ruby, warrior, and I'll march all the way to your house in Hateno Village!",
-        "offer_gem": "A blazing Ruby?! Are you giving that to me right here by the sea, Linkle?",
+        "need_gem": "Seal the deal with a bright, fiery red stone, warrior, and I'll march all the way to your house in Hateno Village!",
+        "offer_gem": "A blazing stone like ember-light?! Are you giving that to me right here by the sea, Linkle?",
         "confess": "Sarqso, my fierce little vai! I'm done wandering the roads alone—I'm heading straight for your polycule house in Hateno Village! Save me a seat at that giant outdoor table!"
       },
       "home_lines": [
@@ -150,8 +150,8 @@
       ],
       "menu_btn": "Ask Karsh out?",
       "gift_btn": "Gift Ruby!",
-      "quest_desc": "Karsh agreed to meet you at the tip of Rist Peninsula!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Karsh loved the dish you showed her at the tip of Rist Peninsula!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Karsh challenged you to meet her at the spiral tip of Rist Peninsula in Akkala!\n\nCook something bold and spicy to hold out in 3D, and bring a fiery gem. Purah at Hateno Lab can share Gerudo dating tips!",
+      "quest_step1": "Karsh loved the spicy dish you showed her on Rist Peninsula!\n\nGift her a fiery crimson gemstone to invite her to your house in Hateno Village.",
       "quest_finish": "Karsh accepted your Ruby and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -195,15 +195,15 @@
         "c3_good": "See you at Skull Lake!",
         "c3_bad": "Too spooky for me.",
         "fail3": "Spooky is half the romance! Come find me again when you're feeling daring, Linkle!",
-        "accept": "Magnificent! Meet me atop the tall right-eye pillar at Skull Lake in Deep Akkala! Bring a delicate Honey Crepe to show me, and a dazzling Diamond!",
-        "remind": "Meet me high atop Skull Lake's right-eye pillar (by Zuna Kai Shrine) with a Honey Crepe (Honey, Milk, Wheat, Sugar, Egg) and a Diamond!"
+        "accept": "Magnificent! Meet me atop the tall right-eye pillar at Skull Lake in Deep Akkala! Surprise me with a delicate, golden-sweet treat to admire, and Hyrule's most dazzling stone!",
+        "remind": "Meet me high atop Skull Lake's right-eye pillar (by Zuna Kai Shrine) with a delicate golden-sweet dessert and Hyrule's rarest gem!"
       },
       "date_lines": {
-        "greet": "Linkle! Look at this view from atop Skull Lake—we're practically touching the clouds! Did you bring me a sweet Honey Crepe? Mix Courser Bee Honey, Fresh Milk, Tabantha Wheat, Cane Sugar, and a Bird Egg!",
-        "hold_it": "Mmm, golden honey and warm crepe! Hold it out right here so I can admire it properly!",
+        "greet": "Linkle! Look at this view from atop Skull Lake—we're practically touching the clouds! I've been dreaming of a delicate, sweet folded treat drizzled in golden nectar...",
+        "hold_it": "Mmm, golden sweetness! Hold what you made out in your hands right here so I can admire it properly!",
         "swoon": "Ohhh, look at the golden swirl on that Honey Crepe!! It's a work of art, Linkle! Nobody has ever spoiled me like this!",
-        "need_gem": "Now present me with a radiant Diamond, darling, and I'll follow you all the way home to Hateno Village!",
-        "offer_gem": "A sparkling Diamond, just for me?! Linkle, are you sure?",
+        "need_gem": "Now present me with the brightest, most precious crystal stone in all of Hyrule, darling, and I'll follow you home to Hateno!",
+        "offer_gem": "A dazzling crystal gem, just for me?! Linkle, are you sure?",
         "confess": "It shines almost as bright as your smile! Sarqso, my darling—I'm heading straight for your house in Hateno Village! Our polycule is going to be legendary!"
       },
       "home_lines": [
@@ -213,8 +213,8 @@
       ],
       "menu_btn": "Ask Laroba out?",
       "gift_btn": "Gift Diamond!",
-      "quest_desc": "Laroba agreed to meet you at Skull Lake Pillar Summit!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Laroba loved the dish you showed her at Skull Lake Pillar Summit!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Laroba invited you to meet atop Skull Lake's towering right-eye pillar in Deep Akkala!\n\nBring a delicate golden-sweet dessert to show her in 3D and Hyrule's rarest gem. Purah at Hateno Lab can offer clues!",
+      "quest_step1": "Laroba adored the sweet treat you showed her atop Skull Lake!\n\nGift her Hyrule's rarest, brightest gemstone to invite her home to Hateno Village.",
       "quest_finish": "Laroba accepted your Diamond and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -258,15 +258,15 @@
         "c3_good": "Spectacle Rock? Yes!",
         "c3_bad": "My knees hurt.",
         "fail3": "Stretch those knees and come back when you're ready for a Gerudo date!",
-        "accept": "Wonderful! Meet me up on Spectacle Rock Peak in the Gerudo Highlands! Bring sweet Honeyed Fruits to show me and a golden Topaz to seal it!",
-        "remind": "Wait for me at Spectacle Rock Peak in the Gerudo Highlands! Bring Honeyed Fruits (Fruit + Courser Bee Honey) and a sparkling Topaz!"
+        "accept": "Wonderful! Meet me up on Spectacle Rock Peak in the Gerudo Highlands! Bring sweet orchard fruit kissed with wild nectar to show me, and a gem bright as desert lightning!",
+        "remind": "Wait for me at Spectacle Rock Peak in the Gerudo Highlands! Bring a sweet glazed fruit treat and a golden lightning gem!"
       },
       "date_lines": {
-        "greet": "Linkle! You made it all the way up Spectacle Rock! You can see the whole desert sparkling below us. Did you bring me Honeyed Fruits? Just cook any Fruit with Courser Bee Honey!",
-        "hold_it": "Ooh, I smell golden honey! Hold out those Honeyed Fruits right here so I can see them!",
+        "greet": "Linkle! You made it all the way up Spectacle Rock! Watching the desert below makes me crave sweet fresh fruit glazed with wild golden honey...",
+        "hold_it": "Ooh, I smell sweet golden nectar! Hold what you made out right here so I can see it!",
         "swoon": "Look how glossy and sweet those Honeyed Fruits are!! You really know how to treat a Gerudo right, Linkle!",
-        "need_gem": "Bring me a golden Topaz crackling with desert lightning, love, and I'll march right into your home in Hateno!",
-        "offer_gem": "A gleaming Topaz?! Is that really for me, Linkle?",
+        "need_gem": "Bring me a golden gem that crackles like desert lightning, love, and I'll march right into your home in Hateno!",
+        "offer_gem": "A gleaming golden gem?! Is that really for me, Linkle?",
         "confess": "Like desert sunlight in my palm! Sarqso, Linkle—you're officially my favorite person in Hyrule! I'm heading to Hateno Village to move into our polycule house!"
       },
       "home_lines": [
@@ -276,8 +276,8 @@
       ],
       "menu_btn": "Ask Calisa out?",
       "gift_btn": "Gift Topaz!",
-      "quest_desc": "Calisa agreed to meet you at Spectacle Rock Peak!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Calisa loved the dish you showed her at Spectacle Rock Peak!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Calisa wants to share the sunset with you atop Spectacle Rock Peak in the Gerudo Highlands!\n\nCook a sweet glazed fruit treat to show her in 3D and bring a golden gem. Ask Purah at Hateno Lab for Gerudo tips!",
+      "quest_step1": "Calisa loved the glazed fruit you showed her on Spectacle Rock!\n\nGift her a bright golden gemstone to invite her to Hateno Village.",
       "quest_finish": "Calisa accepted your Topaz and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -321,14 +321,14 @@
         "c3_good": "Meet on Tenoko Island!",
         "c3_bad": "Too much swimming.",
         "fail3": "Haha, fair enough! Come back once you've caught your breath—I'd still love that picnic!",
-        "accept": "Yay!! Meet me on Tenoko Island out east of Lurelin Village! Bring a Wildberry Crepe to show me—and a shimmering Emerald (or Opal)—and I'll follow you home!",
-        "remind": "I'll be waiting on Tenoko Island out in the Necluda Sea! Bring a Wildberry Crepe (Wildberry, Milk, Wheat, Sugar, Egg) and an Emerald or Opal!"
+        "accept": "Yay!! Meet me on Tenoko Island out east of Lurelin Village! Surprise me with a sweet berry-filled pastry to show me, and a lush green or pearly stone!",
+        "remind": "I'll be waiting on Tenoko Island out in the Necluda Sea! Bring a sweet wild berry pastry and a lush green or ocean-pearly gem!"
       },
       "date_lines": {
-        "greet": "Linkle!! You made it all the way out to Tenoko Island! The waves sound so dreamy out here... Did you bake me a Wildberry Crepe? Use Wildberry, Fresh Milk, Tabantha Wheat, Cane Sugar, and a Bird Egg!",
-        "hold_it": "Ooh, sweet wildberries!! Hold it out right here so I can see it!",
+        "greet": "Linkle!! You made it all the way out to Tenoko Island! The ocean waves make me dream of a delicate folded pastry bursting with sweet mountain berries...",
+        "hold_it": "Ooh, sweet berries!! Hold what you baked out right here so I can see it!",
         "swoon": "Eeeek!! Look how pretty that Wildberry Crepe is!! Best island picnic in all of Hyrule, hands down!",
-        "need_gem": "If you have a sparkling Emerald—or even a lovely Opal—I'd treasure it forever and move right into your house in Hateno!",
+        "need_gem": "If you have a lush green gem—or a lovely pearly ocean stone—I'd treasure it forever and move right into your house in Hateno!",
         "offer_gem": "Oh my goodness, is that sparkling gemstone really for me, Linkle?!",
         "confess": "I'm never letting go of this—or of you!! Meet me back at your house in Hateno Village, Linkle! I can't wait to meet all the other girls in our polycule!"
       },
@@ -339,8 +339,8 @@
       ],
       "menu_btn": "Ask Lonni out?",
       "gift_btn": "Gift Emerald!",
-      "quest_desc": "Lonni agreed to meet you at Tenoko Island!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Lonni loved the dish you showed her at Tenoko Island!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Lonni invited you to a secluded island picnic on Tenoko Island in the Necluda Sea!\n\nBake a sweet berry pastry to show her in 3D and bring a lush green or pearly stone. Ask Purah at Hateno Lab for tips!",
+      "quest_step1": "Lonni adored the berry pastry you showed her on Tenoko Island!\n\nGift her a shimmering green or pearly stone to invite her home to Hateno Village.",
       "quest_finish": "Lonni accepted your Emerald and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -384,15 +384,15 @@
         "c3_good": "Meet at Riola Spring!",
         "c3_bad": "Too slippery.",
         "fail3": "Aw, don't bail on me! Come find me again when you're ready for a jungle getaway!",
-        "accept": "Awesome!! Climb up to Riola Spring above Floria Falls in Faron! Bring warm Fried Bananas to show me, and a glowing Luminous Stone!",
-        "remind": "Meet me up at Riola Spring above Floria Falls! Bring Fried Bananas (Mighty Bananas, Tabantha Wheat, Cane Sugar) and a Luminous Stone!"
+        "accept": "Awesome!! Climb up to Riola Spring above Floria Falls in Faron! Bring a warm, sweet jungle treat to show me—and a stone that glows softly in the dark!",
+        "remind": "Meet me up at Riola Spring above Floria Falls! Bring a warm crispy jungle fruit dessert and a softly glowing stone!"
       },
       "date_lines": {
-        "greet": "Linkle! Isn't Riola Spring breathtaking?! The mist feels like magic up here! Did you cook me Fried Bananas? Just Mighty Bananas, Tabantha Wheat, and Cane Sugar!",
-        "hold_it": "Mmm, caramelized bananas!! Hold them out right here so I can see that golden crunch!",
+        "greet": "Linkle! Isn't Riola Spring breathtaking?! The jungle mist makes me crave something warm, golden, and sweet made with Faron's favorite yellow fruit!",
+        "hold_it": "Mmm, warm caramelized sweetness!! Hold what you cooked out right here so I can see that golden crunch!",
         "swoon": "WHOA!! Look at those Fried Bananas!! Sweet, warm, and crispy right beside the waterfall—you're amazing, Linkle!",
-        "need_gem": "Hand me a glowing Luminous Stone to light up the jungle mist, and I'll pack up for your house in Hateno Village!",
-        "offer_gem": "A glowing Luminous Stone?! Are you gifting that to me, Linkle?",
+        "need_gem": "Hand me a stone that glows with eerie blue light in the jungle mist, and I'll pack up for your house in Hateno Village!",
+        "offer_gem": "A softly glowing stone?! Are you gifting that to me, Linkle?",
         "confess": "It glows just like my heart right now! Count me in, Linkle—I'm heading straight for Hateno Village to move into our polycule house!"
       },
       "home_lines": [
@@ -402,8 +402,8 @@
       ],
       "menu_btn": "Ask Letty out?",
       "gift_btn": "Gift Luminous Stone!",
-      "quest_desc": "Letty agreed to meet you at Riola Spring in Faron!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Letty loved the dish you showed her at Riola Spring in Faron!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Letty wants to meet you at hidden Riola Spring above Floria Falls in Faron!\n\nCook a sweet crispy Faron fruit treat to show her in 3D and bring a glowing stone. Purah at Hateno Lab has dating advice!",
+      "quest_step1": "Letty loved the crispy treat you showed her at Riola Spring!\n\nGift her a softly glowing stone to invite her home to Hateno Village.",
       "quest_finish": "Letty accepted your Luminous Stone and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -447,15 +447,15 @@
         "c3_good": "Meet under the tree!",
         "c3_bad": "Too much climbing.",
         "fail3": "I understand, Miss Linkle! My heart will patiently wait whenever you're ready.",
-        "accept": "Oh, thank the Goddess!! I'll slip away to the cherry blossom tree atop Satori Mountain! Bring Kakariko Carrot Cake to show me and a glowing Luminous Stone... and I'll be yours forever!",
-        "remind": "I'll be waiting beneath the cherry blossom tree atop Satori Mountain! Bring Carrot Cake (Carrot, Wheat, Sugar, Goat Butter) and a Luminous Stone!"
+        "accept": "Oh, thank the Goddess!! I'll slip away to the sacred cherry blossom tree atop Satori Mountain! Bring a comforting sweet baked from Kakariko's harvest—and a keepsake that glows in the dark!",
+        "remind": "I'll be waiting beneath the cherry blossom tree atop Satori Mountain! Bring a comforting baked sweet from Kakariko's fields and a softly glowing stone!"
       },
       "date_lines": {
-        "greet": "Miss Linkle!! Look at the cherry blossoms drifting around us... It feels like a dream! Did you bake me Carrot Cake? Combine a Swift or Endura Carrot, Tabantha Wheat, Cane Sugar, and Goat Butter!",
-        "hold_it": "Oh! That warm spiced scent—it's Carrot Cake!! Please hold it out right here so I can behold it!",
+        "greet": "Miss Linkle!! Look at the cherry blossoms drifting around us... I'd love to share a warm, sweet Kakariko cake with you—baked with our village's prized orange harvest!",
+        "hold_it": "Oh! That warm spiced scent from your pack!! Please hold what you baked out right here so I can behold it!",
         "swoon": "Gasp... It's the loveliest Carrot Cake I have ever seen, Miss Linkle! Eating sweets with you beneath the cherry blossoms... I could faint from happiness!",
-        "need_gem": "If you bring a softly glowing Luminous Stone to seal our bond, I'll gather my courage and move into your home in Hateno Village!",
-        "offer_gem": "A Luminous Stone, glowing softly in your hands... Is it truly for me, Miss Linkle?",
+        "need_gem": "If you bring a keepsake stone that glows softly in the twilight to seal our bond, I'll gather my courage and move into your home in Hateno Village!",
+        "offer_gem": "That softly glowing stone in your hands... Is it truly for me, Miss Linkle?",
         "confess": "Oh, Miss Linkle... I love you with all my heart!! Grandmother gave me her blessing—I'm moving into your house in Hateno Village to live with you and our wonderful polycule!"
       },
       "home_lines": [
@@ -465,8 +465,8 @@
       ],
       "menu_btn": "Ask Paya out?",
       "gift_btn": "Gift Luminous Stone!",
-      "quest_desc": "Paya agreed to meet you at Satori Mountain Cherry Blossom Tree!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Paya loved the dish you showed her at Satori Mountain Cherry Blossom Tree!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Paya hopes to meet you beneath the sacred cherry blossom tree atop Satori Mountain!\n\nBake a comforting sweet from Kakariko's harvest to hold out in 3D, and bring a softly glowing keepsake. Ask Purah at Hateno Lab for Sheikah dating tips!",
+      "quest_step1": "Paya swooned over the Kakariko treat you showed her beneath Satori's cherry blossoms!\n\nGift her a softly glowing stone to invite her home to Hateno Village.",
       "quest_finish": "Paya accepted your Luminous Stone and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -510,15 +510,15 @@
         "c3_good": "Meet on Dueling Peaks!",
         "c3_bad": "Heights scare me.",
         "fail3": "No rush at all! Come back when you're ready to see the stars with me.",
-        "accept": "I'll be counting the minutes! Meet me on Dueling Peaks North Summit (by Shee Venath Shrine) with warm Pumpkin Pie to show me and a serene Sapphire!",
-        "remind": "Meet me atop Dueling Peaks North Summit (by Shee Venath Shrine) with Pumpkin Pie (Fortified Pumpkin, Wheat, Sugar, Goat Butter) and a Sapphire!"
+        "accept": "I'll be counting the minutes! Meet me on Dueling Peaks North Summit! Bring a warm spiced pie from Kakariko's harvest to show me, and a cool blue twilight stone!",
+        "remind": "Meet me atop Dueling Peaks North Summit (by Shee Venath Shrine) with a warm Kakariko harvest pie and a cool blue gemstone!"
       },
       "date_lines": {
-        "greet": "Linkle! You climbed all the way up Dueling Peaks for me! Look how peaceful the whole valley looks... Did you bake me Pumpkin Pie? Mix Fortified Pumpkin, Tabantha Wheat, Cane Sugar, and Goat Butter!",
-        "hold_it": "Mmm, spiced Kakariko pumpkin! Hold that Pumpkin Pie out right here so I can admire it!",
+        "greet": "Linkle! You climbed all the way up Dueling Peaks for me! Looking down at Kakariko makes me crave a warm, flaky pie baked with our village's famous round gourds...",
+        "hold_it": "Mmm, warm spiced pastry!! Hold what you baked out right here so I can admire it!",
         "swoon": "Oh, Linkle!! That Pumpkin Pie looks warm enough to melt the mountain breeze! My sister Claree is going to be so happy I found someone like you!",
-        "need_gem": "Bring me a cool, serene Sapphire to seal our promise, love, and I'll move right into your house in Hateno!",
-        "offer_gem": "A radiant Sapphire... Linkle, are you giving this to me?",
+        "need_gem": "Bring me a cool, serene blue gem like twilight skies to seal our promise, love, and I'll move right into your house in Hateno!",
+        "offer_gem": "A radiant blue gem... Linkle, are you giving this to me?",
         "confess": "It's like holding a piece of the twilight sky! Yes, Linkle—a thousand times yes! I'm heading to Hateno Village to live with you and Paya and everyone!"
       },
       "home_lines": [
@@ -528,8 +528,8 @@
       ],
       "menu_btn": "Ask Lasli out?",
       "gift_btn": "Gift Sapphire!",
-      "quest_desc": "Lasli agreed to meet you at Dueling Peaks North Summit!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Lasli loved the dish you showed her at Dueling Peaks North Summit!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Lasli invited you to watch the valley from Dueling Peaks North Summit!\n\nBake a warm Kakariko harvest pie to show her in 3D and bring a cool blue stone. Ask Purah at Hateno Lab for Sheikah tips!",
+      "quest_step1": "Lasli loved the harvest pie you showed her on Dueling Peaks!\n\nGift her a cool twilight-blue gemstone to invite her home to Hateno Village.",
       "quest_finish": "Lasli accepted your Sapphire and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -573,15 +573,15 @@
         "c3_good": "Hot spring date? Yes!",
         "c3_bad": "Snow sounds cold.",
         "fail3": "That's what the hot spring is FOR, silly vai! Come back when you're ready to warm up with me!",
-        "accept": "Sav'orq, it's settled! Meet me at Sturnida Secret Hot Spring in Hebra! Bring silky Egg Pudding to show me, and of course—for a jeweler—a flawless Diamond!",
-        "remind": "Meet me at Sturnida Secret Hot Spring in northwest Hebra! Bring Egg Pudding (Fresh Milk, Bird Egg, Cane Sugar) and a flawless Diamond!"
+        "accept": "Sav'orq, it's settled! Meet me at Sturnida Secret Hot Spring in Hebra! Bring a silky, creamy custard dessert to show me—and of course, for a jeweler, Hyrule's rarest gem!",
+        "remind": "Meet me at Sturnida Secret Hot Spring in northwest Hebra! Bring a silky sweet custard dessert and Hyrule's most flawless gemstone!"
       },
       "date_lines": {
-        "greet": "Linkle! You found the secret hot spring! Steaming mineral water surrounded by snow... pure luxury! Did you make me Egg Pudding? Just Fresh Milk, Bird Egg, and Cane Sugar!",
-        "hold_it": "Ooh, sweet vanilla custard! Hold that Egg Pudding out right here so I can inspect your craft!",
+        "greet": "Linkle! You found the secret hot spring! Steaming mineral water surrounded by snow... Nothing pairs better with a hot soak than a silky, sweet custard made with fresh milk and eggs!",
+        "hold_it": "Ooh, sweet silky custard!! Hold what you made out right here so I can inspect your craft!",
         "swoon": "Flawless texture!! Look at that gleaming Egg Pudding!! You've got better taste than the royal jewelers of Hyrule, Linkle!",
-        "need_gem": "Now dazzle a Gerudo gem expert with one flawless Diamond, and I'll pack my whole collection for your house in Hateno!",
-        "offer_gem": "A crystal-clear Diamond?! Linkle, are you giving that beauty to me?",
+        "need_gem": "Now dazzle a Gerudo gem expert with Hyrule's rarest, clearest crystal gemstone, and I'll pack my whole collection for Hateno!",
+        "offer_gem": "A crystal-clear beauty?! Linkle, are you giving that priceless stone to me?",
         "confess": "Zero flaws, infinite sparkle—just like you! Vasaaq, Linkle! I'm moving straight into your polycule house in Hateno Village—save me a sunny spot by the banquet table!"
       },
       "home_lines": [
@@ -591,8 +591,8 @@
       ],
       "menu_btn": "Flirt with Ramella!",
       "gift_btn": "Gift Diamond!",
-      "quest_desc": "Ramella agreed to meet you at Sturnida Secret Hot Spring in Hebra!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Ramella loved the dish you showed her at Sturnida Secret Hot Spring in Hebra!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Ramella escaped Goron City's heat to meet you at Hebra's Sturnida Secret Hot Spring!\n\nCook a silky custard dessert to show her in 3D and bring Hyrule's rarest gemstone. Ask Purah at Hateno Lab for advice!",
+      "quest_step1": "Ramella loved the silky dessert you showed her at Sturnida Secret Hot Spring!\n\nGift her Hyrule's rarest crystal gemstone to invite her home to Hateno Village.",
       "quest_finish": "Ramella accepted your Diamond and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -636,14 +636,14 @@
         "c3_good": "Meet on Washa's Bluff!",
         "c3_bad": "Too weird for me.",
         "fail3": "Aw, they're super whimsical! Come back when you're ready for our fairytale date!",
-        "accept": "Eeeek!! Meet me up on Washa's Bluff west of Satori Mountain! Bring fresh Apple Pie to show me, plus an Emerald (or Opal) for luck!",
-        "remind": "I'll be waiting among the giant mushroom trees on Washa's Bluff! Bring Apple Pie (Apple, Wheat, Sugar, Goat Butter) and an Emerald or Opal!"
+        "accept": "Eeeek!! Meet me up on Washa's Bluff west of Satori Mountain! Bring a classic golden orchard pie to show me, plus a lush green or pearly stone for luck!",
+        "remind": "I'll be waiting among the giant mushroom trees on Washa's Bluff! Bring a classic orchard pie and a lush green or pearly gem!"
       },
       "date_lines": {
-        "greet": "Linkle!! You really came for me on Washa's Bluff! Under these giant mushroom trees it feels like a storybook! Did you bake me Apple Pie? Just Apple, Tabantha Wheat, Cane Sugar, and Goat Butter!",
-        "hold_it": "Ooh, cinnamon and warm apples!! Hold that Apple Pie out right here so I can see it!",
+        "greet": "Linkle!! You really came for me on Washa's Bluff! Under these giant mushroom trees, I keep dreaming of a classic warm pie baked with crisp red orchard fruit...",
+        "hold_it": "Ooh, warm cinnamon and flaky crust!! Hold what you baked out right here so I can see it!",
         "swoon": "OH MY GOODNESS!! Look at that golden crust on your Apple Pie!! You really ARE the heroine of my dreams, Linkle!!",
-        "need_gem": "Now gift me a gleaming Emerald—or a pearly Opal—and I'll ride straight to Hateno Village to move in with you!",
+        "need_gem": "Now gift me a gleaming green gem—or a pearly ocean stone—and I'll ride straight to Hateno Village to move in with you!",
         "offer_gem": "A sparkling gemstone from my heroine?! Is that really for me, Linkle?!",
         "confess": "Best fairytale ending EVER!! I'm packing my satchel for Hateno Village right now—wait for me inside our cozy house, Linkle!"
       },
@@ -654,8 +654,8 @@
       ],
       "menu_btn": "Ask Aliza out?",
       "gift_btn": "Gift Emerald!",
-      "quest_desc": "Aliza agreed to meet you at Washa's Bluff!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Aliza loved the dish you showed her at Washa's Bluff!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Aliza wants a fairytale date atop Washa's Bluff among the giant mushroom trees!\n\nBake a classic orchard pie to show her in 3D and bring a lush green or pearly stone. Purah at Hateno Lab has Hylian tips!",
+      "quest_step1": "Aliza swooned over the orchard pie you showed her on Washa's Bluff!\n\nGift her a gleaming green or pearly stone to invite her home to Hateno Village.",
       "quest_finish": "Aliza accepted your Emerald and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -699,15 +699,15 @@
         "c3_good": "Meet at the Oasis!",
         "c3_bad": "Too much sand.",
         "fail3": "Shaking sand out of your boots builds character! Come back when you're brave enough for the deep desert!",
-        "accept": "Sav'orq, I'm ditching class right now! Meet me at the Gerudo Great Skeleton Oasis (by Hawa Koth Shrine) with sweet Fruitcake to show me and a golden Topaz!",
-        "remind": "Meet me at the Gerudo Great Skeleton Oasis in the far southwest desert (by Hawa Koth Shrine) with Fruitcake (Apple/Wildberry + Fruit + Wheat + Sugar) and a Topaz!"
+        "accept": "Sav'orq, I'm ditching class right now! Meet me at the Gerudo Great Skeleton Oasis! Bring a sweet baked cake packed with mixed fruits to show me, and a bright golden gem!",
+        "remind": "Meet me at the Gerudo Great Skeleton Oasis in the far southwest desert (by Hawa Koth Shrine) with a sweet mixed-fruit cake and a golden gem!"
       },
       "date_lines": {
-        "greet": "Linkle! You crossed the entire desert to meet me at the Great Skeleton Oasis! It's so lush and secret out here... Did you bake me Fruitcake? Cook Apple or Wildberry, a second Fruit, Tabantha Wheat, and Cane Sugar!",
-        "hold_it": "Mmm, sweet baked fruit! Hold out that Fruitcake right here so I can admire it!",
+        "greet": "Linkle! You crossed the entire desert to meet me at the Great Skeleton Oasis! It's so lush out here—makes me crave a sweet baked cake bursting with mixed fruits...",
+        "hold_it": "Mmm, sweet baked fruit!! Hold what you made out right here so I can admire it!",
         "swoon": "WHOA!! That Fruitcake looks straight out of a palace banquet!! Ashai's textbook NEVER taught anything this romantic!",
-        "need_gem": "Give me a golden Topaz to remember this oasis by, Linkle, and I'm moving straight to Hateno Village with you!",
-        "offer_gem": "A bright golden Topaz?! Linkle, are you giving that to me?",
+        "need_gem": "Give me a bright golden gem to remember this desert oasis by, Linkle, and I'm moving straight to Hateno Village with you!",
+        "offer_gem": "A bright golden stone?! Linkle, are you giving that to me?",
         "confess": "I officially graduate from romance class with top honors! Sarqso, Linkle—I'm heading straight for your polycule house in Hateno Village!"
       },
       "home_lines": [
@@ -717,8 +717,8 @@
       ],
       "menu_btn": "Ask Pasha out?",
       "gift_btn": "Gift Topaz!",
-      "quest_desc": "Pasha agreed to meet you at the Gerudo Great Skeleton Oasis!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Pasha loved the dish you showed her at the Gerudo Great Skeleton Oasis!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Pasha ditched Ashai's class to meet you at the Gerudo Great Skeleton Oasis in the far southwest desert!\n\nBake a sweet mixed-fruit cake to show her in 3D and bring a golden gem. Purah at Hateno Lab can share clues!",
+      "quest_step1": "Pasha adored the cake you showed her at the Great Skeleton Oasis!\n\nGift her a bright golden gemstone to invite her home to Hateno Village.",
       "quest_finish": "Pasha accepted your Topaz and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -762,15 +762,15 @@
         "c3_good": "Meet on Hylia Island!",
         "c3_bad": "Too damp out there.",
         "fail3": "A Gerudo loves an oasis, darling! Come back when you're ready for lakeside romance!",
-        "accept": "Sav'saaba, it's a date! Meet me on Hylia Island in Lake Hylia! Bring delicious Fruit Pie to show me, plus a glowing Ruby!",
-        "remind": "Meet me on Hylia Island in the middle of Lake Hylia! Bring a Fruit Pie (Wildberry/Voltfruit/etc., Wheat, Sugar, Goat Butter) and a Ruby!"
+        "accept": "Sav'saaba, it's a date! Meet me on Hylia Island in Lake Hylia! Bring a flaky buttery pie filled with sweet berries or desert fruit to show me, plus a fiery red stone!",
+        "remind": "Meet me on Hylia Island in the middle of Lake Hylia! Bring a flaky buttery fruit pie (not plain apples!) and a fiery red gem!"
       },
       "date_lines": {
-        "greet": "Linkle! You swam all the way out to Hylia Island for me! The water glittering around us feels so romantic... Did you bake me Fruit Pie? Cook any berry or melon (not Apple) with Tabantha Wheat, Cane Sugar, and Goat Butter!",
-        "hold_it": "Mmm, sweet baked fruit and butter!! Hold that Fruit Pie out right here so I can admire it!",
+        "greet": "Linkle! You made it all the way out to Hylia Island for me! Looking across the water makes me crave a flaky, buttery pie filled with sweet berries or melon...",
+        "hold_it": "Mmm, sweet baked fruit and butter!! Hold what you baked out right here so I can admire it!",
         "swoon": "Ohhh, Linkle!! That Fruit Pie smells even better than the Noble Canteen! You really know how to sweep a Gerudo off her feet!",
-        "need_gem": "Present me with a fiery Ruby, darling, and I'll leave the canteen behind to move into your house in Hateno!",
-        "offer_gem": "A blazing Ruby, shimmering by the lake... Is that really for me, Linkle?",
+        "need_gem": "Present me with a blazing red stone to match my fire, darling, and I'll leave the canteen behind to move into your house in Hateno!",
+        "offer_gem": "A fiery crimson stone, shimmering by the lake... Is that really for me, Linkle?",
         "confess": "Cheers to us, my gorgeous heroine! Sarqso, Linkle—I'm heading straight for Hateno Village to join you and Pasha in our cozy polycule house!"
       },
       "home_lines": [
@@ -780,8 +780,8 @@
       ],
       "menu_btn": "Ask Deltan out?",
       "gift_btn": "Gift Ruby!",
-      "quest_desc": "Deltan agreed to meet you at Hylia Island in Lake Hylia!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Deltan loved the dish you showed her at Hylia Island in Lake Hylia!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Deltan wants a lakeside date on Hylia Island in the middle of Lake Hylia!\n\nBake a sweet berry or melon pie to show her in 3D and bring a fiery red gem. Ask Purah at Hateno Lab for Gerudo advice!",
+      "quest_step1": "Deltan loved the pie you showed her on Hylia Island!\n\nGift her a blazing crimson gemstone to invite her home to Hateno Village.",
       "quest_finish": "Deltan accepted your Ruby and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -825,15 +825,15 @@
         "c3_good": "Meet at Lulu Lake!",
         "c3_bad": "Messes up my hair.",
         "fail3": "Haha, fair enough! Come back whenever you're ready to brave the spray with me!",
-        "accept": "How thrilling! Ascend to Lulu Lake near Ploymus Mountain! Bring rich Creamy Seafood Soup to show me, and a deep blue Sapphire!",
-        "remind": "Meet me at Lulu Lake high above Zora's Domain (near Ploymus Mountain) with Creamy Seafood Soup (Fish/Crab, Fresh Milk, Rock Salt) and a Sapphire!"
+        "accept": "How thrilling! Ascend to Lulu Lake near Ploymus Mountain! Bring a rich, creamy bowl of coastal soup to show me, and a gem as deep blue as Zora's waters!",
+        "remind": "Meet me at Lulu Lake high above Zora's Domain with a rich, creamy seafood soup and a deep blue gemstone!"
       },
       "date_lines": {
-        "greet": "Linkle! You climbed all the waterfalls to Lulu Lake for me! The mountain water sparkles like starlight... Did you prepare Creamy Seafood Soup? Cook any Fish or Crab with Fresh Milk and Rock Salt!",
-        "hold_it": "Oh, what a divine coastal aroma!! Hold out that Creamy Seafood Soup right here so I can admire it!",
+        "greet": "Linkle! You climbed all the waterfalls to Lulu Lake for me! This crystal mountain water makes me long for a rich, creamy bowl of fresh seafood soup...",
+        "hold_it": "Oh, what a divine coastal aroma!! Hold what you cooked out right here so I can admire it!",
         "swoon": "Magnificent!! That Creamy Seafood Soup is worthy of Zora royalty! Sharing a meal with you beside Lulu Lake is pure perfection!",
-        "need_gem": "Offer me a shimmering Sapphire to honor our bond, Linkle, and I'll journey to Hateno Village to make my home with you!",
-        "offer_gem": "A radiant Sapphire, clear as Zora waters... Are you truly gifting this to me, Linkle?",
+        "need_gem": "Offer me a shimmering blue gem clear as Zora waters to honor our bond, Linkle, and I'll journey to Hateno Village to make my home with you!",
+        "offer_gem": "A radiant blue stone, clear as Zora waters... Are you truly gifting this to me, Linkle?",
         "confess": "By the grace of the waters, my heart is yours across every tide! Wait for me at your house in Hateno Village, Linkle—I cannot wait to live with you and everyone!"
       },
       "home_lines": [
@@ -843,8 +843,8 @@
       ],
       "menu_btn": "Ask Dunma out?",
       "gift_btn": "Gift Sapphire!",
-      "quest_desc": "Dunma agreed to meet you at Lulu Lake above Zora's Domain!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Dunma loved the dish you showed her at Lulu Lake above Zora's Domain!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Dunma invited you to ascend the waterfalls to Lulu Lake above Zora's Domain!\n\nCook a rich creamy taste of the sea to show her in 3D and bring a deep blue stone. Ask Purah at Hateno Lab for Zora tips!",
+      "quest_step1": "Dunma adored the coastal soup you showed her at Lulu Lake!\n\nGift her a deep blue gemstone to invite her home to Hateno Village.",
       "quest_finish": "Dunma accepted your Sapphire and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -888,14 +888,14 @@
         "c3_good": "Meet on Cuho Mountain!",
         "c3_bad": "Too chilly up there.",
         "fail3": "Grab a warm coat and come find me again when you're ready for the sky!",
-        "accept": "Awesome!! Meet me atop Cuho Mountain Summit south of Rito Village! Bring a sweet Honeyed Apple to show me, plus an Emerald (or Opal)!",
-        "remind": "Meet me atop Cuho Mountain Summit south of Rito Village! Bring a Honeyed Apple (Apple + Courser Bee Honey) and an Emerald or Opal!"
+        "accept": "Awesome!! Meet me atop Cuho Mountain Summit south of Rito Village! Bring a sweet glazed orchard fruit to show me, plus a lush green or pearly stone!",
+        "remind": "Meet me atop Cuho Mountain Summit south of Rito Village! Bring a sweet honey-glazed orchard fruit and a bright green or pearly stone!"
       },
       "date_lines": {
-        "greet": "Linkle! You made it all the way up Cuho Mountain! Look how Rito Village sparkles across the valley! Did you make me a Honeyed Apple? Just cook an Apple with Courser Bee Honey!",
-        "hold_it": "Mmm, warm honey and crisp apple!! Hold it out right here so I can see that glaze!",
+        "greet": "Linkle! You made it all the way up Cuho Mountain! The crisp mountain air makes me crave a crisp red orchard fruit glazed in warm golden honey...",
+        "hold_it": "Mmm, warm honey and crisp fruit!! Hold what you made out right here so I can see that glaze!",
         "swoon": "OH! Look at that gleaming Honeyed Apple!! Sweet, warm, and crisp in the mountain air—my heart is soaring, Linkle!",
-        "need_gem": "Bring me a bright green Emerald—or a gleaming Opal—and I'll spread my wings straight for your house in Hateno Village!",
+        "need_gem": "Bring me a bright green gem—or a gleaming pearly stone—and I'll spread my wings straight for your house in Hateno Village!",
         "offer_gem": "A sparkling gem from my favorite Hylian?! Are you really giving this to me, Linkle?",
         "confess": "My heart's doing barrel rolls!! Head back to Hateno Village, Linkle—I'll race the wind straight to our polycule house!"
       },
@@ -906,8 +906,8 @@
       ],
       "menu_btn": "Ask Bedoli out?",
       "gift_btn": "Gift Emerald!",
-      "quest_desc": "Bedoli agreed to meet you at Cuho Mountain Summit!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Bedoli loved the dish you showed her at Cuho Mountain Summit!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Bedoli wants to share the mountain breeze atop Cuho Mountain Summit south of Rito Village!\n\nCook a sweet honey-glazed orchard fruit to show her in 3D and bring a bright green or pearly stone. Ask Purah for Rito tips!",
+      "quest_step1": "Bedoli loved the glazed fruit you showed her on Cuho Mountain!\n\nGift her a bright green or pearly gemstone to invite her home to Hateno Village.",
       "quest_finish": "Bedoli accepted your Emerald and moved into your Polycule House in Hateno Village!"
     },
     {
@@ -951,15 +951,15 @@
         "c3_good": "Meet at Flight Range!",
         "c3_bad": "What about Kass?",
         "fail3": "Kass? Show up on time?! Hah! Come back when you're ready for a little scandalous romance!",
-        "accept": "Thrilling!! Meet me at the Flight Range Overlook north of Rito Village! Bring decadent Salmon Meunière to show me, and a dazzling Diamond—Kass will NEVER know!",
-        "remind": "Shhh—meet me at the Flight Range Overlook north of Rito Village! Bring Salmon Meunière (Hearty Salmon, Tabantha Wheat, Goat Butter) and a Diamond!"
+        "accept": "Thrilling!! Meet me at the Flight Range Overlook north of Rito Village! Bring a decadent buttered river-fish dish to show me, and Hyrule's rarest gem—Kass will NEVER know!",
+        "remind": "Shhh—meet me at the Flight Range Overlook north of Rito Village! Bring a decadent buttered salmon dish and Hyrule's most dazzling crystal gem!"
       },
       "date_lines": {
-        "greet": "Linkle! You're here! Nobody else comes up to the Flight Range Overlook—just us above the clouds! Did you make me Salmon Meunière? Cook Hearty Salmon, Tabantha Wheat, and Goat Butter!",
-        "hold_it": "Oh!! Hearty Salmon sizzling in butter!! Hold it out right here so I can feast my eyes on it!",
+        "greet": "Linkle! You're here! Nobody else comes up to the Flight Range Overlook—just us above the clouds! I've been dreaming of a rich, golden-buttered fish dish from Hebra's cold rivers...",
+        "hold_it": "Oh!! Sizzling buttered fish from your pack!! Hold what you cooked out right here so I can feast my eyes on it!",
         "swoon": "Goodness gracious, Linkle!! That Salmon Meunière looks heavenly!! Kass never ONCE cooked for me—all he ever brought home were riddles in rhyme!",
-        "need_gem": "Bring me one dazzling Diamond, Linkle, and I swear I'm leaving this empty nest behind forever!",
-        "offer_gem": "A dazzling Diamond?! Oh Linkle, are you truly giving this to me right here?!",
+        "need_gem": "Bring me Hyrule's rarest, most dazzling crystal gem, Linkle, and I swear I'm leaving this empty nest behind forever!",
+        "offer_gem": "A dazzling crystal gem?! Oh Linkle, are you truly giving this to me right here?!",
         "confess": "Oh, Linkle, it's dazzling! You make me feel happier than I've felt in years—"
       },
       "kass_divorce": {
@@ -978,8 +978,8 @@
       ],
       "menu_btn": "Ask Amali out?",
       "gift_btn": "Gift Diamond!",
-      "quest_desc": "Amali agreed to meet you at the Flight Range Overlook!\n\nCook her favorite dish, hold the 3D dish out in front of her, and bring a fitting gemstone to invite her home to Hateno Village.",
-      "quest_step1": "Amali loved the dish you showed her at the Flight Range Overlook!\n\nTalk to her and offer her favorite gemstone to invite her to live at your house in Hateno Village.",
+      "quest_desc": "Amali wants a secret rendezvous at the Flight Range Overlook north of Rito Village!\n\nCook a rich buttered Hebra river-fish dish to show her in 3D and bring Hyrule's rarest gem. Purah at Hateno Lab might have a cheeky warning...",
+      "quest_step1": "Amali loved the rich river-fish dish you showed her at the Flight Range Overlook!\n\nGift her Hyrule's most dazzling crystal gemstone—and keep an ear out for accordions!",
       "quest_finish": "After Kass walked in on your Flight Range date and amicably divorced Amali in dramatic verse, Amali moved straight into your Polycule House in Hateno Village!"
     }
   ]

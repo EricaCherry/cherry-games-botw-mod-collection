@@ -844,10 +844,11 @@ def build_vanilla_partner_hook(p: dict, msg_files: dict, linkle_map: dict):
     intro = p['intro']
 
     # Build the 3-step charismatic dating tree (all choices <= 22 chars!)
-    # Fire BOTH Poly_<Key>_Activated (for BotW Side Quest banner!) and Poly_<Key>_Date (for map spawn!)
+    # Fire _Ready -> _Date -> _Activated so BotW's QuestMgr ALWAYS fires the golden Side Quest banner even on existing saves!
     fl_act_on = fb.add_flag_on(f'Poly_{key}_Activated', nxt=None, hint='acton')
     fl_date_on = fb.add_flag_on(flag_date, nxt=fl_act_on, hint='dateon')
-    accept_ev, _ = fb.add_talk_pages(npc, intro['accept'], nxt=fl_date_on, close_last=True, hint='acc')
+    fl_rdy_on = fb.add_flag_on(f'Poly_{key}_Ready', nxt=fl_date_on, hint='rdyon')
+    accept_ev, _ = fb.add_talk_pages(npc, intro['accept'], nxt=fl_rdy_on, close_last=True, hint='acc')
     fail3_ev, _ = fb.add_talk_pages(npc, intro['fail3'], nxt=None, close_last=True, hint='f3')
     q3_ev = fb.add_choice_prompt(
         npc, intro['q3'],
