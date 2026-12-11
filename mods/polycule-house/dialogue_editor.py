@@ -439,7 +439,7 @@ function renderEditor() {
       <div class="meta-bar">
         <span class="meta-chip">Vanilla NPC: <b>${esc(p.orig_npc)}</b></span>
         <span class="meta-chip">Date Spot: <b>${esc(p.spot_name)}</b> (${esc(p.date_unit)})</span>
-        <span class="meta-chip">3D Dish: <b>${esc(p.dish_name)}</b> (${esc(p.dish_actor)})</span>
+        <span class="meta-chip">Favorite Dish: <b>${esc(p.dish_name)}</b> (${esc(p.dish_actor)})</span>
         <span class="meta-chip">Gemstone: <b>${esc(p.gem_name)}${p.gem_alt_name?' / '+esc(p.gem_alt_name):''}</b></span>
       </div>
       <div class="grid2">
@@ -450,7 +450,7 @@ function renderEditor() {
         ${pillField('Menu Button Added to Her Vanilla Choice Box', p.menu_btn, `${ref}.menu_btn=this.value; markDirty()`, 'good')}
       </div>
       ${textAreaField('Adventure Log — Started (Desc)', p.quest_desc, `${ref}.quest_desc=this.value; markDirty()`, false)}
-      ${textAreaField('Adventure Log — After 3D Dish Shown (Step1)', p.quest_step1, `${ref}.quest_step1=this.value; markDirty()`, false)}
+      ${textAreaField('Adventure Log — After Dish Shown (Step1)', p.quest_step1, `${ref}.quest_step1=this.value; markDirty()`, false)}
       ${textAreaField('Adventure Log — Completed (Finish)', p.quest_finish, `${ref}.quest_finish=this.value; markDirty()`, false)}
     </div>
 
@@ -493,8 +493,12 @@ function renderEditor() {
       <h2>Stages B–D — Interactive Date Menu at ${esc(p.spot_name)}</h2>
       ${textAreaField('Date Menu Greeting (when Linkle is clothed -> A: A snack! / B: A gift! / C: Enjoy the view.)', p.date_lines.menu_greet || '', `${ref}.date_lines.menu_greet=this.value; markDirty()`)}
       ${textAreaField('Option A (Snack) — Craving Hint when Linkle does NOT have ' + p.dish_name + ' yet', p.date_lines.greet, `${ref}.date_lines.greet=this.value; markDirty()`)}
-      ${textAreaField('Option A (Snack) — Hold-It Prompt (dish in pouch -> tell Linkle to hold out 3D model)', p.date_lines.hold_it, `${ref}.date_lines.hold_it=this.value; markDirty()`)}
-      ${textAreaField('Option A (Snack) — 3D Dish Swoon (after Linkle holds out ' + p.dish_name + '!)', p.date_lines.swoon, `${ref}.date_lines.swoon=this.value; markDirty()`)}
+      ${textAreaField('Option A (Snack) — Hold-It Prompt (dish in pouch -> ask Linkle to hold it out)', p.date_lines.hold_it, `${ref}.date_lines.hold_it=this.value; markDirty()`)}
+      ${textAreaField('Option A (Snack) — Dish Swoon (right before fade-to-black sharing scene!)', p.date_lines.swoon, `${ref}.date_lines.swoon=this.value; markDirty()`)}
+      <div class="grid2">
+        ${textAreaField('Option A (Snack) — Fade-to-Black Shared-Meal Line (dish deleted in the dark!)', p.date_lines.snack_fade || '', `${ref}.date_lines.snack_fade=this.value; markDirty()`)}
+        ${textAreaField('Option A (Snack) — Post-Meal Glow Line (after fade-in & repeat snack talks)', p.date_lines.snack_after || '', `${ref}.date_lines.snack_after=this.value; markDirty()`)}
+      </div>
       ${textAreaField('Option B (Gift) — If Linkle picks Gift before sharing a snack', p.date_lines.snack_need_first || '', `${ref}.date_lines.snack_need_first=this.value; markDirty()`)}
       ${textAreaField('Option B (Gift) — Need Gemstone Hint (when Linkle does not have ' + p.gem_name + ' yet)', p.date_lines.need_gem, `${ref}.date_lines.need_gem=this.value; markDirty()`)}
       <div class="grid2">

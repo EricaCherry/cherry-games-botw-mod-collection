@@ -532,6 +532,13 @@ class FlowBuilder:
     def add_inc_item(self, item_name: str, delta: int, nxt: Event = None, hint: str = 'inc') -> Event:
         return self.add_action('EventSystemActor', 'Demo_IncreasePorchItem', {'PorchItemName': item_name, 'Value': delta, 'IsWaitFinish': True}, nxt=nxt, hint=hint)
 
+    def add_give_cook_item(self, item_name: str, count: int = 1, nxt: Event = None, hint: str = 'gck') -> Event:
+        return self.add_action(
+            'EventSystemActor', 'Demo_GiveCookResultForNpc',
+            {'IsWaitFinish': True, 'PorchItemName': item_name, 'Count': count, 'CookEffectType': 'AllOK'},
+            nxt=nxt, hint=hint
+        )
+
     def add_close_msg(self, nxt: Event = None, hint: str = 'cmsg') -> Event:
         return self.add_action('EventSystemActor', 'Demo_CloseMessageDialog', {'IsWaitFinish': True}, nxt=nxt, hint=hint)
 
@@ -1154,6 +1161,7 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
     key = p['key']
     actor_name = f'Npc_Poly_{key}'
     flag_dish = f'Poly_{key}_DishShown'
+    flag_shared = f'Poly_{key}_DishShared'
     flag_home = f'Poly_{key}_Home'
 
     flow = EventFlow()
@@ -1263,19 +1271,44 @@ def build_poly_partner_eventflow(p: dict, msbt_hdr, msbt_nb, msbt_extras, msg_fi
     v_gasp, v_giggle, v_after = SPECIES_VOICE_TAGS.get(p['species'], ('0414', '0700', '0700'))
 
     # Branch A: "A snack!"
-    swoon_ev, _ = fb.add_talk_pages(actor_name, dl['swoon'], nxt=None, close_last=True, hint='swn', sound2_hex=v_giggle)
+    #   - Already shared (DishShared == True) -> warm post-meal glow (never eats a 2nd dish!)
+    #   - Dish held out in front of her (DishShown == True, DishShared == False) ->
+    #       Swoon -> CloseMsg -> FadeOut -> delete cooked dish from pouch (Demo_GiveCookResultForNpc)
+    #       -> set DishShared -> cozy shared-meal voice line in the dark -> FadeIn -> post-meal glow!
+    #   - Not shown yet -> if dish in pouch -> ask Linkle to hold it out; else -> subtle craving hint
+    snack_after_ev, _ = fb.add_talk_pages(
+        actor_name,
+        dl.get('snack_after') or f"Thank you for sharing that {p['dish_name']} with me, Linkle! My heart is so full!",
+        nxt=None, close_last=True, hint='shaf', sound2_hex=v_after
+    )
+    sh_fin = fb.add_fade_in(nxt=snack_after_ev, hint='shfin', frame=2)
+    sh_w2 = fb.add_wait(25, nxt=sh_fin, hint='shw2')
+    sh_fade_talk, _ = fb.add_talk_pages(
+        actor_name,
+        dl.get('snack_fade') or "...Mmm!! That was delicious, Linkle... ♥",
+        nxt=sh_w2, close_last=True, hint='shfd', sound2_hex=v_giggle
+    )
+    sh_flag = fb.add_flag_on(flag_shared, nxt=sh_fade_talk, hint='shfl')
+    sh_del = fb.add_give_cook_item(p['dish_actor'], count=1, nxt=sh_flag, hint='shdel')
+    sh_chk_pouch = fb.add_has_item(p['dish_actor'], 1, on_yes=sh_del, on_no=sh_flag, hint='shhp')
+    sh_w1 = fb.add_wait(20, nxt=sh_chk_pouch, hint='shw1')
+    sh_fout = fb.add_fade_out(nxt=sh_w1, hint='shfout', frame=2)
+    sh_cls = fb.add_close_msg(nxt=sh_fout, hint='shcls')
+    swoon_ev, _ = fb.add_talk_pages(actor_name, dl['swoon'], nxt=sh_cls, close_last=True, hint='swn', sound2_hex=v_giggle)
+
     hold_it_ev, _ = fb.add_talk_pages(actor_name, dl['hold_it'], nxt=None, close_last=True, hint='hld', sound2_hex=v_gasp)
     greet_ev, _ = fb.add_talk_pages(actor_name, dl['greet'], nxt=None, close_last=True, hint='grt')
     chk_pouch_dish = fb.add_has_item(p['dish_actor'], 1, on_yes=hold_it_ev, on_no=greet_ev, hint='hdsh')
-    snack_branch = fb.add_check_flag(flag_dish, on_true=swoon_ev, on_false=chk_pouch_dish, hint='cdsh')
+    chk_dish_shown = fb.add_check_flag(flag_dish, on_true=swoon_ev, on_false=chk_pouch_dish, hint='cdsh')
+    snack_branch = fb.add_check_flag(flag_shared, on_true=snack_after_ev, on_false=chk_dish_shown, hint='cshr')
 
-    # Branch B: "A gift!" (requires 3D snack shown first -> then gemstone check -> confession & move-in!)
+    # Branch B: "A gift!" (requires sharing the snack first -> then gemstone check -> confession & move-in!)
     snack_first_ev, _ = fb.add_talk_pages(
         actor_name,
-        dl.get('snack_need_first') or "Ooh, a gift? Let's share a warm snack first—I'd love to see what you cooked!",
+        dl.get('snack_need_first') or "Ooh, a gift? Let's share a warm snack first—I'd love to taste what you cooked!",
         nxt=None, close_last=True, hint='snkf'
     )
-    gift_branch = fb.add_check_flag(flag_dish, on_true=chk_gem, on_false=snack_first_ev, hint='cgft')
+    gift_branch = fb.add_check_flag(flag_shared, on_true=chk_gem, on_false=snack_first_ev, hint='cgft')
 
     # Branch View: "Enjoy the view."
     view_ev, _ = fb.add_talk_pages(
@@ -1444,7 +1477,7 @@ def build_side_quests(msg_files: dict, ql_hdr, ql_nb, ql_extras):
         gem_note = f"{p['gem_name']} (or {p['gem_alt_name']})" if p.get('gem_alt_name') else p['gem_name']
         desc_raw = p.get('quest_desc') or (
             f"{p['name']} agreed to meet you at {p['spot_name']}!\n\n"
-            f"Cook her favorite dish, hold the 3D dish out in front of her, "
+            f"Cook her favorite dish, hold it out to share with her, "
             f"and bring a fitting gemstone to invite her home to Hateno Village."
         )
         step1_raw = p.get('quest_step1') or (
@@ -1545,14 +1578,14 @@ def main():
             shutil.rmtree(d)
         os.makedirs(d, exist_ok=True)
 
-    # STEP 1: GameData flags (ALL 6 per partner: _Ready, _Activated, _Finish, _Date, _DishShown, _Home with IsOneTrigger=True!)
-    print('\n[1/7] Adding 90 persistent GameData quest & romance bool flags to Pack/Bootup.pack...')
+    # STEP 1: GameData flags (ALL 7 per partner: _Ready, _Activated, _Finish, _Date, _DishShown, _DishShared, _Home with IsOneTrigger=True!)
+    print('\n[1/7] Adding 105 persistent GameData quest & romance bool flags to Pack/Bootup.pack...')
     all_flags = []
     for p in PARTNERS:
         k = p['key']
         all_flags.extend([
             f'Poly_{k}_Ready', f'Poly_{k}_Activated', f'Poly_{k}_Finish',
-            f'Poly_{k}_Date', f'Poly_{k}_DishShown', f'Poly_{k}_Home',
+            f'Poly_{k}_Date', f'Poly_{k}_DishShown', f'Poly_{k}_DishShared', f'Poly_{k}_Home',
         ])
 
     boot_sarc = oead.Sarc(open(os.path.join(VAN_ROMFS, 'Pack', 'Bootup.pack'), 'rb').read())
