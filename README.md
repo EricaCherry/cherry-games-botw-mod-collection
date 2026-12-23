@@ -82,3 +82,15 @@ Applies cleanly on top of upstream `SavageWindRecomp` commit `8b473e8` (see `sav
 
 ## License
 MIT License — see [LICENSE](LICENSE).
+
+## Twilight Princess / Dusklight
+
+**Steam Deck graphics preview · Dusklight v2.0.3 · Vulkan**
+
+The first area under review is Kakariko Village (`F_SP109`). The custom Aurora renderer reads packed material maps for relief and highlights. Village terrain uses a separate set of 15 texture replacements, so edits to the road and rock stay local to this stage. The preview keeps the original water for Deck performance.
+
+- **Terrain** — Check the dirt road for repeated patterns and the base of the orange cliff for vertical smearing. The experimental cliff shader projects rock detail from the mesh position to avoid stretched UVs.
+- **Lighting** — Check contact shadows at the feet while walking and jumping. A lightweight skin shader adds warm edge lighting on selected character materials.
+- **Validation** — Stage warps run in a separate test profile. Close-up cliff alignment, character coverage and frame pacing still need gameplay checks.
+
+This is a development preview. No game data, texture packs, saves or installable build are included here.
